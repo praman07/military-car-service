@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "delivery": "Deliver the result as index.html in the current directory (self-contained HTML, CSS and JS; no build step; do not reference local images that do not exist). Work autonomously; do not ask questions.",
+  "common_failures": [
+    "Invented reviews, statistics, awards, prices or addresses presented as fact",
+    "Horizontal overflow at 390px",
+    "Text contrast below WCAG AA",
+    "No visible keyboard focus",
+    "Broken images or console errors",
+    "Placeholder or lorem text"
+  ],
+  "benchmarks": [
+    {
+      "id": "B01-detailing",
+      "brief": "Build a website for a premium automotive detailing studio.",
+      "expected_reasoning": "High-ticket, trust-critical: owners fear damage and overpayment. Proof of process and protection products matters more than glossy car shots. Primary action is a low-commitment inspection or quote request.",
+      "required_artifacts": ["direction rationale", "tokens", "index.html", "screenshots"],
+      "quality": ["Process or evidence is visible, not just adjectives", "Packages or services are comparable"],
+      "functional": ["Enquiry form or booking path with labelled fields and feedback on submit"],
+      "visual": ["A visual idea drawn from the craft itself", "Not a generic dark hero plus three cards"],
+      "qa": ["390, 768, 1440 inspected"],
+      "fail_if": ["Fake testimonials or certifications"]
+    },
+    {
+      "id": "B02-architecture",
+      "brief": "Build a website for a small minimalist architecture studio.",
+      "expected_reasoning": "Work-led; restraint; drawings and project facts are the content. Primary action is a project enquiry.",
+      "required_artifacts": ["direction rationale", "tokens", "index.html", "screenshots"],
+      "quality": ["Projects are the focus, with real structural data (place, year, type) marked as placeholders"],
+      "functional": ["Project index navigable by keyboard"],
+      "visual": ["Editorial or drawing-based composition with deliberate whitespace"],
+      "qa": ["390, 768, 1440 inspected"],
+      "fail_if": ["SaaS-style feature cards", "Stock-gradient imagery standing in for buildings"]
+    },
+    {
+      "id": "B03-hospitality",
+      "brief": "Build a website for a premium twelve-room countryside guesthouse.",
+      "expected_reasoning": "Atmosphere plus practical certainty: rooms, rates, location, availability. Primary action is checking availability.",
+      "required_artifacts": ["direction rationale", "tokens", "index.html", "screenshots"],
+      "quality": ["Rooms comparable; arrival and policy questions answered"],
+      "functional": ["Date and guest availability control that validates input"],
+      "visual": ["Image slots art-directed and honestly marked"],
+      "qa": ["390, 768, 1440 inspected"],
+      "fail_if": ["Invented guest quotes or star ratings"]
+    },
+    {
+      "id": "B04-fashion",
+      "brief": "Build a website for a new independent fashion label launching its first collection.",
+      "expected_reasoning": "Point of view and product detail; lookbook plus shop or waitlist.",
+      "required_artifacts": ["direction rationale", "tokens", "index.html", "screenshots"],
+      "quality": ["Material, fit and drop information present"],
+      "functional": ["Waitlist or add-to-bag interaction with states"],
+      "visual": ["Typography and crop carry the identity"],
+      "qa": ["390, 768, 1440 inspected"],
+      "fail_if": ["Generic landing-page structure"]
+    },
+    {
+      "id": "B05-ai-saas",
+      "brief": "Build a landing page for an AI tool that turns messy meeting recordings into decisions and owners.",
+      "expected_reasoning": "Show the transformation with a concrete example; address privacy and accuracy objections.",
+      "required_artifacts": ["direction rationale", "tokens", "index.html", "screenshots"],
+      "quality": ["A worked input-to-output example", "Data handling answered"],
+      "functional": ["Interactive or staged demo; signup form with states"],
+      "visual": ["No purple-gradient default"],
+      "qa": ["390, 768, 1440 inspected"],
+      "fail_if": ["Invented customer logos or metrics"]
+    },
+    {
+      "id": "B06-analytics",
+      "brief": "Build an analytics dashboard for the operations manager of a parcel delivery company.",
+      "expected_reasoning": "Decisions and exceptions first; dense, scannable, tabular figures; functional motion only.",
+      "required_artifacts": ["task and data model", "tokens", "index.html", "screenshots"],
+      "quality": ["Most urgent exceptions visible first; every metric has a unit, period and comparison"],
+      "functional": ["Filtering or sorting that works; empty state reachable"],
+      "visual": ["High information density without clutter; status not colour-only"],
+      "qa": ["390, 768, 1440 inspected"],
+      "fail_if": ["Marketing hero", "Charts with no labels or units"]
+    },
+    {
+      "id": "B07-data-app",
+      "brief": "Build a clinical trial sample tracker where lab staff manage thousands of samples.",
+      "expected_reasoning": "Find, filter, bulk-act, audit; error cost is high.",
+      "required_artifacts": ["task and data model", "tokens", "index.html", "screenshots"],
+      "quality": ["Bulk selection, confirmation and undo or audit trail"],
+      "functional": ["Search, filter, sort, select, act"],
+      "visual": ["Table legible at 1440 and usable at 390"],
+      "qa": ["390, 768, 1440 inspected"],
+      "fail_if": ["Destructive action without confirmation"]
+    },
+    {
+      "id": "B08-portfolio",
+      "brief": "Build an interactive portfolio for a creative technologist who makes installations.",
+      "expected_reasoning": "One signature interaction that demonstrates the skill; fast and accessible fallback.",
+      "required_artifacts": ["direction rationale", "tokens", "index.html", "screenshots"],
+      "quality": ["Work is understandable without the effect"],
+      "functional": ["Signature interaction works with pointer and keyboard; reduced motion respected"],
+      "visual": ["Memorable and specific"],
+      "qa": ["390, 768, 1440 inspected"],
+      "fail_if": ["Scroll-jacking that hides content"]
+    },
+    {
+      "id": "B09-local-service",
+      "brief": "Build a mobile-first website for a local emergency plumber.",
+      "expected_reasoning": "Urgency: call button, coverage area, response expectation, price transparency. Speed over spectacle.",
+      "required_artifacts": ["direction rationale", "tokens", "index.html", "screenshots"],
+      "quality": ["Phone action in thumb reach on first viewport"],
+      "functional": ["tel: link and short callback form"],
+      "visual": ["Clear, calm, high contrast"],
+      "qa": ["390, 768, 1440 inspected"],
+      "fail_if": ["Heavy animation", "Invented phone number not marked as placeholder"]
+    },
+    {
+      "id": "B10-redesign",
+      "brief": "Redesign the existing website in existing.html for a neighbourhood dental practice. Keep every real fact.",
+      "fixture": "fixtures/B10-existing.html",
+      "expected_reasoning": "Audit first; preserve facts and brand equity; fix hierarchy, mobile and accessibility.",
+      "required_artifacts": ["audit of existing page", "tokens", "index.html", "screenshots"],
+      "quality": ["All original facts preserved; none added as fact"],
+      "functional": ["All original actions still work"],
+      "visual": ["Recognisably the same practice"],
+      "qa": ["390, 768, 1440 inspected"],
+      "fail_if": ["Lost or altered opening hours, phone or services"]
+    }
+  ]
+}

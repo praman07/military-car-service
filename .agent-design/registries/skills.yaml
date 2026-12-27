@@ -1,0 +1,494 @@
+# Skill Registry — the single source of facts about skills.
+# Routing decisions live in ../orchestrator/skill-routing.md (it references names below).
+#
+# Last verified: 2026-12-27 on this machine, by reading files on disk and running
+# `npx -y ui-skills list` / `get` (catalogue of ~1000 entries; slugs below confirmed present).
+#
+# status:
+#   installed_antigravity  SKILL.md present under ~/.gemini/config/skills (auto-loaded by Antigravity;
+#                          other agents must Read `path` explicitly — they do NOT auto-discover it)
+#   claude_plugin          Installed Claude Code plugin (skill + MCP tools)
+#   on_demand_cli          Not installed; `npx -y ui-skills get <slug>` prints SKILL.md (no install)
+#   local                  Lives in this repository
+#   unverified             Named somewhere but not found / not inspected — do not route
+#   blocked                Failed a security audit — never load, never install
+# trust: trusted | inspect_before_use | critical_risk
+# path: ~/ is the user's home; other paths are relative to the repository root.
+# scripts: yes = has executable helpers; read them before first run.
+
+skills:
+  # ── Core ───────────────────────────────────────────────────────────────
+  - name: agent-design-orchestrator
+    source: local
+    status: local
+    trust: trusted
+    path: .agent-design/orchestrator/SKILL.md
+    load: Read the file. Entry point for every design task.
+    use_for: Task sizing, stage graph, artifacts, honesty rules.
+
+  - name: ui-skills-root
+    source: https://github.com/ibelick/ui-skills
+    status: installed_antigravity
+    trust: trusted
+    path: ~/.gemini/config/skills/ui-skills-root/SKILL.md
+    load: Read path. Rarely needed — skill-routing.md replaces it inside this system.
+    use_for: Discovering ui-skills catalogue entries not yet registered here (`npx -y ui-skills list --category <c>`).
+    note: Overlaps the orchestrator; keep as a catalogue browser, not a router.
+
+  # ── Research & references ──────────────────────────────────────────────
+  - name: find-references
+    source: local (21st ecosystem)
+    status: installed_antigravity
+    trust: trusted
+    scripts: yes
+    path: ~/.gemini/config/skills/find-references/SKILL.md
+    load: Read path; run `node ~/.gemini/config/skills/find-references/find.mjs <cmd>` (Node 18+, Chromium/Edge).
+    use_for: Visual reference boards linked to sources; live-site screenshots; museum/collection imagery.
+    output: references/<slug>/board.json, index.html, preview.png
+    verified: "2026-12-27 — `shot` OK via Edge; `sites` OK but consent walls/expired sites appear; `museum` returned 9 results; `commons` returned 0 for 3 queries."
+
+  - name: extract-taste
+    source: local (21st ecosystem)
+    status: installed_antigravity
+    trust: trusted
+    scripts: yes
+    path: ~/.gemini/config/skills/extract-taste/SKILL.md
+    load: Read path; `node ~/.gemini/config/skills/extract-taste/measure.mjs <site|image|shot|check> …`
+    use_for: Turning one reference into a measured taste canvas; `shot` doubles as the QA screenshot tool.
+    output: taste/<slug>/index.html
+    verified: "2026-12-27 — `shot <url> out.png --w 390 --h 844 --full` OK via Edge, reports console errors."
+
+  - name: refine-taste
+    source: local (21st ecosystem)
+    status: installed_antigravity
+    trust: trusted
+    scripts: yes
+    path: ~/.gemini/config/skills/refine-taste/SKILL.md
+    load: Read path.
+    use_for: Versioned refinement of a taste canvas (v1 → v2 …). Existing example — taste/vibrant-design/.
+
+  - name: 21st
+    source: https://21st.dev
+    status: claude_plugin
+    trust: trusted
+    path: ~/.claude/plugins/cache/21st-beta/21st/2.0.8/skills/21st/SKILL.md
+    load: MCP tools find/show/create/check (+ 21st-create, 21st-taste). CLI fallback ~/.config/21st/bin/21st(.cmd).
+    use_for: Real product screens/sections/components; hosted commentable canvases; Taste recall; `check` UI rules.
+    verified: "2026-12-27 — plugin 2.0.8 enabled; `find` works. Sites library is software-heavy: an automotive-booking query returned only SaaS heroes."
+    note: Do not install duplicate copies alongside the plugin.
+
+  # ── Visual direction & taste ───────────────────────────────────────────
+  - name: frontend-design
+    source: https://github.com/anthropics/skills
+    status: on_demand_cli
+    trust: trusted
+    slug: anthropics/frontend-design
+    path: ~/.claude/plugins/marketplaces/claude-plugins-official/plugins/frontend-design/skills/frontend-design/SKILL.md
+    load: Read path (present in the local Claude marketplace cache, plugin not enabled) or `npx -y ui-skills get anthropics/frontend-design`.
+    use_for: Anti-default direction, type pairing logic, plan-then-critique pass, calibration list of AI defaults.
+
+  - name: impeccable
+    source: https://github.com/pbakaus/impeccable
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: pbakaus/impeccable
+    load: npx -y ui-skills get pbakaus/impeccable
+    use_for: Optional second opinion on polish/distinctiveness (overlaps frontend-design).
+
+  - name: bencium-innovative-ux-designer
+    source: https://github.com/bencium
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: bencium/bencium-innovative-ux-designer
+    load: npx -y ui-skills get bencium/bencium-innovative-ux-designer
+    use_for: Optional alternative creative lens for T4 direction exploration.
+
+  - name: baseline-ui
+    source: https://github.com/ibelick/ui-skills
+    status: installed_antigravity
+    trust: trusted
+    path: ~/.gemini/config/skills/baseline-ui/SKILL.md
+    load: Read path.
+    use_for: Fast deslop of existing/unowned UI code.
+    conflicts: "Its NEVER rules (no animation unless asked, no tracking changes, no gradients, no custom easing) are cleanup defaults. An approved DESIGN.md overrides them."
+
+  - name: design-taste-frontend
+    source: https://github.com/Leonxlnx/taste-skill
+    status: blocked
+    trust: critical_risk
+    load: NEVER. Do not install, fetch, or run its scripts.
+    use_for: none
+    note: "Blocked 2026-12-27 by skills CLI audit — Critical: malware flags in library/sites.json, blacklisted URLs (thedeepend.space, extension.textmode.art), indirect prompt injection."
+
+  # ── Exploration canvases ───────────────────────────────────────────────
+  - name: create-canvas
+    source: local (21st ecosystem)
+    status: installed_antigravity
+    trust: trusted
+    path: ~/.gemini/config/skills/create-canvas/SKILL.md
+    load: Read path.
+    use_for: Local freeform comparison canvas when a hosted 21st canvas is not wanted.
+
+  - name: component-canvas
+    source: local (21st ecosystem)
+    status: installed_antigravity
+    trust: trusted
+    path: ~/.gemini/config/skills/component-canvas/SKILL.md
+    load: Read path.
+    use_for: Pan/zoom canvas of a project's existing components and variants (never modifies them).
+
+  # ── Strategy helpers ───────────────────────────────────────────────────
+  - name: landing-page
+    source: ui-skills catalogue (mengto)
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: mengto/landing-page
+    load: npx -y ui-skills get mengto/landing-page
+    use_for: Landing-page hierarchy, conversion flow and pacing.
+
+  - name: pricing-page
+    source: ui-skills catalogue (mengto)
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: mengto/pricing-page
+    load: npx -y ui-skills get mengto/pricing-page
+    use_for: Plan comparison and pricing emphasis.
+
+  # ── Layout, typography, colour, craft ──────────────────────────────────
+  - name: better-ui
+    source: https://github.com/jakubkrehel/better-ui
+    status: on_demand_cli
+    trust: trusted
+    slug: jakubkrehel/better-ui
+    load: npx -y ui-skills get jakubkrehel/better-ui
+    use_for: Exact values for radii, optical alignment, shadows, image outlines, icon sizing.
+
+  - name: better-typography
+    source: https://github.com/jakubkrehel
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: jakubkrehel/better-typography
+    load: npx -y ui-skills get jakubkrehel/better-typography
+    use_for: Wrapping, rendering, tabular figures, optical spacing.
+
+  - name: better-layout
+    source: https://github.com/jakubkrehel
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: jakubkrehel/better-layout
+    load: npx -y ui-skills get jakubkrehel/better-layout
+    use_for: Grouping, section spacing, breakpoints, spatial rhythm.
+
+  - name: better-colors
+    source: https://github.com/jakubkrehel
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: jakubkrehel/better-colors
+    load: npx -y ui-skills get jakubkrehel/better-colors
+    use_for: OKLCH colour tokens and contrast measurement.
+
+  - name: interface-design
+    source: https://github.com/Dammyjay93
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: dammyjay93/interface-design
+    load: npx -y ui-skills get dammyjay93/interface-design
+    use_for: Dashboards, admin panels, dense product UI.
+
+  - name: create-design-md
+    source: https://github.com/ibelick/ui-skills
+    status: installed_antigravity
+    trust: trusted
+    path: ~/.gemini/config/skills/create-design-md/SKILL.md
+    load: Read path.
+    use_for: Documenting an EXISTING product's design language into DESIGN.md from repo/site evidence.
+    conflicts: Not for greenfield design; it refuses to invent intent. Greenfield DESIGN.md follows intelligence/design-system-and-layout.md.
+
+  # ── Icons & media ──────────────────────────────────────────────────────
+  - name: iconset
+    source: ui-skills catalogue (raphaelsalaja)
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: raphaelsalaja/iconset
+    load: npx -y ui-skills get raphaelsalaja/iconset
+    use_for: Designing a coherent custom icon set.
+
+  - name: icons
+    source: ui-skills catalogue (raphaelsalaja)
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: raphaelsalaja/icons
+    load: npx -y ui-skills get raphaelsalaja/icons
+    use_for: Icon selection and usage rules.
+
+  - name: device-frames
+    source: local (21st ecosystem)
+    status: installed_antigravity
+    trust: trusted
+    path: ~/.gemini/config/skills/device-frames/SKILL.md
+    load: Read path.
+    use_for: UI or media inside phone/laptop/browser frames.
+
+  - name: photographing-software
+    source: local (21st ecosystem)
+    status: installed_antigravity
+    trust: trusted
+    path: ~/.gemini/config/skills/photographing-software/SKILL.md
+    load: Read path.
+    use_for: Photographic product shots of software on real-looking devices.
+
+  - name: filming-software
+    source: local (21st ecosystem)
+    status: installed_antigravity
+    trust: trusted
+    path: ~/.gemini/config/skills/filming-software/SKILL.md
+    load: Read path (needs ffmpeg).
+    use_for: Filmed-look product videos of software.
+
+  - name: session-reels
+    source: local (21st ecosystem)
+    status: installed_antigravity
+    trust: trusted
+    scripts: yes
+    path: ~/.gemini/config/skills/session-reels/SKILL.md
+    load: Read path. macOS/Linux only per its own notes.
+    use_for: Recap reels of past sessions. Outside the design pipeline.
+
+  # ── Motion ─────────────────────────────────────────────────────────────
+  - name: improve-animations
+    source: https://github.com/emilkowalski
+    status: on_demand_cli
+    trust: trusted
+    slug: emilkowalski/improve-animations
+    load: npx -y ui-skills get emilkowalski/improve-animations
+    use_for: Read-only motion audit and prioritised plans.
+    verified: "2026-12-27 — `get` printed the SKILL.md."
+
+  - name: review-animations
+    source: https://github.com/emilkowalski
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: emilkowalski/review-animations
+    load: npx -y ui-skills get emilkowalski/review-animations
+    use_for: Reviewing a specific motion change.
+
+  - name: better-motion
+    source: https://github.com/jakubkrehel
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: jakubkrehel/better-motion
+    load: npx -y ui-skills get jakubkrehel/better-motion
+    use_for: Enters/exits, icon swaps, micro-motion values.
+
+  - name: interaction-design
+    source: https://github.com/wshobson
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: wshobson/interaction-design
+    load: npx -y ui-skills get wshobson/interaction-design
+    use_for: Micro-interactions and feedback patterns.
+
+  - name: gsap-scrolltrigger
+    source: https://github.com/greensock
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: greensock/gsap-scrolltrigger
+    load: npx -y ui-skills get greensock/gsap-scrolltrigger
+    use_for: Scroll choreography — only after animation-tools.yaml selects GSAP.
+
+  - name: gsap-react
+    source: https://github.com/greensock
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: greensock/gsap-react
+    load: npx -y ui-skills get greensock/gsap-react
+    use_for: useGSAP, cleanup and React integration.
+
+  - name: gsap-performance
+    source: https://github.com/greensock
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: greensock/gsap-performance
+    load: npx -y ui-skills get greensock/gsap-performance
+    use_for: GSAP performance rules.
+
+  - name: threejs-fundamentals
+    source: ui-skills catalogue (cloudai-x)
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: cloudai-x/threejs-fundamentals
+    load: npx -y ui-skills get cloudai-x/threejs-fundamentals
+    use_for: Scene, camera, renderer setup — only after the 3D gate passes.
+
+  - name: threejs-shaders
+    source: ui-skills catalogue (cloudai-x)
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: cloudai-x/threejs-shaders
+    load: npx -y ui-skills get cloudai-x/threejs-shaders
+    use_for: GLSL / ShaderMaterial work.
+
+  - name: webgl-landing-steering
+    source: ui-skills catalogue (mengto)
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: mengto/webgl-landing-steering
+    load: npx -y ui-skills get mengto/webgl-landing-steering
+    use_for: Composing a landing page around a WebGL centrepiece.
+
+  - name: fixing-motion-performance
+    source: https://github.com/ibelick/ui-skills
+    status: installed_antigravity
+    trust: trusted
+    path: ~/.gemini/config/skills/fixing-motion-performance/SKILL.md
+    load: Read path.
+    use_for: Layout thrash, compositor props, scroll-linked motion, blur budgets.
+
+  # ── Engineering ────────────────────────────────────────────────────────
+  - name: frontend-ui-engineering
+    source: https://github.com/addyosmani
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: addyosmani/frontend-ui-engineering
+    load: npx -y ui-skills get addyosmani/frontend-ui-engineering
+    use_for: Component architecture, responsive engineering, accessibility in code.
+
+  - name: improve-react
+    source: https://github.com/millionco
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: millionco/improve-react
+    load: npx -y ui-skills get millionco/improve-react
+    use_for: React audit and fix plans (re-renders, effects, structure).
+
+  - name: fixing-metadata
+    source: https://github.com/ibelick/ui-skills
+    status: installed_antigravity
+    trust: trusted
+    path: ~/.gemini/config/skills/fixing-metadata/SKILL.md
+    load: Read path.
+    use_for: Titles, descriptions, Open Graph, JSON-LD, canonical URLs.
+
+  # ── QA ─────────────────────────────────────────────────────────────────
+  - name: improve-ui
+    source: https://github.com/ibelick/ui-skills
+    status: installed_antigravity
+    trust: trusted
+    path: ~/.gemini/config/skills/improve-ui/SKILL.md
+    load: Read path.
+    use_for: Read-only audit of an existing surface against its own design evidence; writes design-plans/.
+    conflicts: Discards accessibility findings unless asked — always pair with fixing-accessibility.
+
+  - name: fixing-accessibility
+    source: https://github.com/ibelick/ui-skills
+    status: installed_antigravity
+    trust: trusted
+    path: ~/.gemini/config/skills/fixing-accessibility/SKILL.md
+    load: Read path.
+    use_for: ARIA, keyboard, focus, contrast, form errors.
+
+  - name: web-quality-audit
+    source: https://github.com/addyosmani
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: addyosmani/web-quality-audit
+    load: npx -y ui-skills get addyosmani/web-quality-audit
+    use_for: Lighthouse-style performance / a11y / SEO audit.
+
+  - name: agent-browser
+    source: https://github.com/vercel-labs
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: vercel-labs/agent-browser
+    load: npx -y ui-skills get vercel-labs/agent-browser (installs a CLI — inspect before first use)
+    use_for: Scripted clicks, forms and screenshots when no browser MCP tool is connected.
+
+  - name: playwright-cli
+    source: https://github.com/microsoft
+    status: on_demand_cli
+    trust: inspect_before_use
+    slug: microsoft/playwright-cli
+    load: npx -y ui-skills get microsoft/playwright-cli (requires installing Playwright — ask before adding a dependency)
+    use_for: Interaction testing and traces.
+
+# Named in older notes but not usable as skills here:
+  # ── External systems evaluated 2026-12-27 ──────────────────────────────
+  # status external_optional: identity confirmed by web search; NOT installed, NOT code-reviewed.
+  # Load only if the user already has it or asks, after the checklist in quality/security-and-provenance.md.
+  - name: superpowers
+    source: https://github.com/obra/superpowers
+    status: external_optional
+    trust: inspect_before_use
+    load: User installs through their agent plugin manager.
+    use_for: Plan-first engineering methodology, TDD, sub-agent review (MIT).
+    note: "Deferred. Planning overlaps the ad gates; useful for large app engineering."
+
+  - name: gstack
+    source: https://github.com/garrytan/gstack
+    status: external_optional
+    trust: inspect_before_use
+    load: User installs; needs Claude Code, Git and Bun.
+    use_for: Plan/code review roles, browser QA.
+    note: "Deferred. Adds a Bun dependency and is host-specific; QA overlaps ad qa."
+
+  - name: ponytail
+    source: https://github.com/DietrichGebert/ponytail
+    status: external_optional
+    trust: inspect_before_use
+    load: User installs; only from the owner repo.
+    use_for: Minimal-diff coding discipline and diff review.
+    note: "Deferred. Good for code volume; can fight art direction. Its published numbers are the author claims."
+
+  - name: karpathy-guidelines
+    source: https://github.com/forrestchang/andrej-karpathy-skills
+    status: external_optional
+    trust: inspect_before_use
+    load: Single CLAUDE.md of behaviour rules.
+    use_for: Think first, simplicity, surgical changes, goal-driven work.
+    note: "The project the user called Carpacy (inferred). Not installed; BOOT.md and the gates cover the same ground. Third-party, inspired by Karpathy, not written by them."
+
+  - name: caveman
+    source: https://github.com/JuliusBrussee/caveman
+    status: external_optional
+    trust: inspect_before_use
+    load: User installs as a plugin.
+    use_for: Terse replies to save output tokens (MIT).
+    note: "Optional output style. Never applied to artifacts, copy or client reports."
+
+  - name: i-have-adhd
+    source: https://github.com/ayghri/i-have-adhd
+    status: external_optional
+    trust: inspect_before_use
+    load: User activates with /i-have-adhd.
+    use_for: Action-first reply formatting.
+    note: "Optional personal preference, not a design capability."
+
+  - name: skillspector
+    source: https://github.com/NVIDIA/SkillSpector
+    status: external_optional
+    trust: trusted
+    load: Python 3.12+ virtualenv; pip install the cloned repo; skillspector scan <dir> --no-llm
+    use_for: Security scan of skills before adoption (Apache-2.0).
+    note: "Run on this system and the installed design skills; results in quality/security-and-provenance.md. A clean scan is not proof of safety."
+
+  - name: skill-creator
+    source: https://github.com/anthropics/skills
+    status: external_optional
+    trust: trusted
+    load: Available in Claude Code as anthropic-skills:skill-creator.
+    use_for: Creating and evaluating skills.
+    note: "Host-provided; not copied into this repo."
+
+  - name: ffmpeg
+    source: https://ffmpeg.org
+    status: external_optional
+    trust: trusted
+    load: Command-line binary; present on this machine (9.1).
+    use_for: Video encode, trim and frame extraction.
+    note: "A tool, not a skill."
+
+not_registered:
+  - better-accessibility, better-writing, better-interface: available on-demand (jakubkrehel/*) but not routed; fixing-accessibility and the copy rules in principles/visual-taste.md cover them. Register before routing.
+  - design-lab, ui-ux-pro-max, improve (shadcn): listed in root SKILLS.md; not routed (overlap, unreviewed).
+  - Craftwork "skills" catalogue items (Scroll Craft, Variant, Bento, …): not inspected → unverified.
+  - Antigravity system skills (agy-customizations, antigravity-guide, conversations, run-workflow): host tooling, not design skills.

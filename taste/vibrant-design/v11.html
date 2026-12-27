@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · vibrant.design — animate-ui primitives &amp; calm rounded system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap">
+<style>
+  :root {
+    --canvas: #f2f4f8;
+    --canvas-ink: #6b7280;
+    --canvas-ink-strong: #171717;
+    --canvas-panel: rgba(255, 255, 255, .92);
+    --canvas-line: rgba(0, 0, 0, .06);
+  }
+
+  :root {
+    --taste-ground: #f5f5f7;
+    --taste-surface: #ffffff;
+    --taste-accent: #3074fe;
+    --taste-accent-hover: #2563eb;
+    --taste-ink: #171717;
+    --taste-ink-soft: #6e6e73;
+    --taste-sep: #ececf0;
+    --taste-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --taste-ease-out: cubic-bezier(.215, .61, .355, 1);
+    --taste-spring: cubic-bezier(.22, 1, .36, 1);
+    --taste-morph: cubic-bezier(.32, .72, 0, 1);
+    --taste-shadow-sm: 0 1px 2px rgba(0, 0, 0, .04), 0 0 0 1px rgba(0, 0, 0, .05);
+    --taste-shadow-md: 0 8px 24px -8px rgba(0, 0, 0, .10), 0 2px 6px -2px rgba(0, 0, 0, .04);
+    --taste-shadow-lg: 0 20px 44px -16px rgba(0, 0, 0, .14), 0 4px 12px -4px rgba(0, 0, 0, .05);
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+From:     v10
+Change:   directional progressive blur on Menubar horizontal handover (items slide and morph-blur left↔right according to travel direction)
+TASTE · vibrant.design (Rounded White & Blue + Animate UI Motion)
+Source:   https://vibrant.design/ · https://animate-ui.com/docs/primitives/ · updated 2026-12-27
+Feels:    calm, rounded, fluid; off-white separation, whisper-light black shadows, spring-gliding highlights
+Rules:    - Separation via #f5f5f7 / #ececf0 off-white surfaces rather than nested borders.
+          - Zero blue shadows anywhere; neutral black shadows only (0.04–0.14 alpha).
+          - Animate UI timings: popups 220ms ease-out (.215,.61,.355,1) from scale(0.9); items stagger 33ms;
+            checkmarks draw 300ms ease-out; highlights glide smoothly horizontally & vertically.
+          - Generous rounded geometry: pills 9999px, controls 12px, cards 18px, dialogs 22px; 0 blinking badges.
+Swaps:    Inter Variable (Google Fonts open-licensed match)
+Avoid:    blue shadows, blue-tinted card fills, destructive reds, nested borders, blinking dots
+-->
+
+<!-- 1. PALETTE -->
+<template id="palette" data-name="Palette · off-white separation &amp; cobalt" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .in { padding: 48px 52px; display: grid; gap: 36px; }
+    .eyebrow { font: 500 11px/1 var(--taste-sans); letter-spacing: .07em; text-transform: uppercase; color: var(--taste-ink-soft); }
+    h1 { margin: 12px 0 0; font: 500 26px/31px var(--taste-sans); letter-spacing: -.022em; text-wrap: balance; }
+    .lead { margin: 10px 0 0; max-width: 460px; font: 400 14px/22px var(--taste-sans); color: var(--taste-ink-soft); text-wrap: pretty; }
+    .swatches { display: flex; gap: 14px; }
+    .sw { flex: 1; display: grid; gap: 10px; }
+    .chip { height: 68px; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.05); transition: transform 280ms var(--taste-spring), box-shadow 280ms var(--taste-spring); cursor: pointer; }
+    .sw:hover .chip { transform: translateY(-3px); box-shadow: 0 10px 22px -10px rgba(0,0,0,.14), inset 0 0 0 1px rgba(0,0,0,.06); }
+    .hex { font: 500 11.5px/1 var(--taste-sans); color: var(--taste-ink); font-variant-numeric: tabular-nums; }
+    .role { font: 400 11px/15px var(--taste-sans); color: var(--taste-ink-soft); }
+    @media (prefers-reduced-motion: reduce) { .chip { transition: none; } }
+  </style>
+  <div class="in">
+    <div>
+      <div class="eyebrow">Surface &amp; Motion System</div>
+      <h1>Separated by light, animated by physics.</h1>
+      <p class="lead">Off-white planes, neutral black shadows, and 1:1 Animate UI gliding highlights.</p>
+    </div>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#ffffff"></div><span class="hex">#FFFFFF</span><span class="role">Surface</span></div>
+      <div class="sw"><div class="chip" style="background:#f5f5f7"></div><span class="hex">#F5F5F7</span><span class="role">Separation ground</span></div>
+      <div class="sw"><div class="chip" style="background:#6e6e73"></div><span class="hex">#6E6E73</span><span class="role">Secondary ink</span></div>
+      <div class="sw"><div class="chip" style="background:#171717"></div><span class="hex">#171717</span><span class="role">Primary ink</span></div>
+      <div class="sw"><div class="chip" style="background:#3074fe"></div><span class="hex">#3074FE</span><span class="role">Accent</span></div>
+    </div>
+  </div>
+</template>
+
+<!-- 2. FONTS -->
+<template id="fonts" data-name="Fonts · Inter Variable 400 to 600" data-w="540">
+  <style>
+    :host { display: block; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .in { padding: 48px 52px; display: grid; gap: 24px; }
+    .eyebrow { font: 500 11px/1 var(--taste-sans); letter-spacing: .07em; text-transform: uppercase; color: var(--taste-ink-soft); }
+    .card { padding: 28px; border-radius: 18px; background: var(--taste-ground); display: grid; gap: 16px; }
+    .name { font: 500 22px/26px var(--taste-sans); letter-spacing: -.02em; }
+    .weights { display: flex; gap: 24px; font: 400 13px/18px var(--taste-sans); color: var(--taste-ink-soft); }
+    .w5 { font-weight: 500; color: var(--taste-ink); }
+    .w6 { font-weight: 600; color: var(--taste-ink); }
+    .uses { font: 400 12.5px/19px var(--taste-sans); color: var(--taste-ink-soft); }
+  </style>
+  <div class="in">
+    <div class="eyebrow">Typography</div>
+    <div class="card">
+      <div class="name">Inter Variable</div>
+      <div class="weights"><span>400 Regular</span><span class="w5">500 Medium</span><span class="w6">600 Semibold</span></div>
+      <div class="uses">Headings 500 · controls 500 · body 400 · brand mark 600. Tabular numerals on all metrics.</div>
+    </div>
+  </div>
+</template>
+
+<!-- 3. TYPE SCALE -->
+<template id="type-scale" data-name="Type scale · clear hierarchy" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .in { padding: 44px 52px 50px; display: grid; gap: 10px; }
+    .eyebrow { font: 500 11px/1 var(--taste-sans); letter-spacing: .07em; text-transform: uppercase; color: var(--taste-ink-soft); margin-bottom: 12px; }
+    .row { display: grid; grid-template-columns: 190px 1fr; gap: 20px; align-items: baseline; padding: 14px 18px; border-radius: 12px; background: var(--taste-ground); }
+    .meta { font: 400 11.5px/16px var(--taste-sans); color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; }
+    .h1 { font: 500 24px/29px var(--taste-sans); letter-spacing: -.02em; }
+    .h2 { font: 500 17px/22px var(--taste-sans); letter-spacing: -.016em; }
+    .ui { font: 500 13.5px/20px var(--taste-sans); }
+    .body { font: 400 13px/19px var(--taste-sans); color: var(--taste-ink-soft); }
+    .cap { font: 500 10.5px/15px var(--taste-sans); letter-spacing: .07em; text-transform: uppercase; color: var(--taste-ink-soft); }
+  </style>
+  <div class="in">
+    <div class="eyebrow">Type Scale</div>
+    <div class="row"><span class="meta">Heading · 500 · 24/29</span><span class="h1">Calm, rounded interface</span></div>
+    <div class="row"><span class="meta">Dialog · 500 · 17/22</span><span class="h2">Share workspace</span></div>
+    <div class="row"><span class="meta">Control · 500 · 13.5/20</span><span class="ui">File · Edit · View</span></div>
+    <div class="row"><span class="meta">Body · 400 · 13/19</span><span class="body">Gliding highlights react smoothly to pointer and click.</span></div>
+    <div class="row"><span class="meta">Caption · 500 · 10.5/15</span><span class="cap">Primitives</span></div>
+  </div>
+</template>
+
+<!-- 4. ANIMATE UI · MENUBAR (gliding trigger highlight + seamless handover popover + 33ms stagger) -->
+<template id="menubar" data-name="Signature · Animate UI menubar with gliding highlight &amp; handover" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); padding: 40px 44px 230px; font-family: var(--taste-sans); color: var(--taste-ink); }
+    * { box-sizing: border-box; }
+    .eyebrow { font: 500 11px/1 var(--taste-sans); letter-spacing: .07em; text-transform: uppercase; color: var(--taste-ink-soft); margin-bottom: 14px; }
+    .bar-wrap { position: relative; display: inline-block; }
+    .bar { position: relative; display: inline-flex; align-items: center; padding: 5px; border-radius: 9999px; background: #fff; box-shadow: var(--taste-shadow-sm); gap: 2px; }
+    .trig-hl { position: absolute; top: 5px; left: 0; height: 32px; border-radius: 9999px; background: var(--taste-ground); opacity: 0; transition: transform 280ms var(--taste-spring), width 260ms var(--taste-spring), opacity 200ms ease; pointer-events: none; z-index: 0; }
+    .trig-hl.vis { opacity: 1; }
+    .trig { position: relative; z-index: 1; height: 32px; padding: 0 14px; border: 0; border-radius: 9999px; background: transparent; color: var(--taste-ink-soft); font: 500 13px/32px var(--taste-sans); cursor: pointer; transition: color 180ms ease; }
+    .trig:hover, .trig[aria-expanded="true"] { color: var(--taste-ink); }
+    .trig:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 2px; }
+
+    .pop { position: absolute; top: 50px; left: 0; width: 224px; padding: 6px; border-radius: 16px; background: #fff; box-shadow: var(--taste-shadow-lg); transform-origin: top left; opacity: 0; transform: translateX(var(--px, 0px)) scale(.9); pointer-events: none; transition: opacity 220ms var(--taste-ease-out), transform 280ms var(--taste-spring), width 240ms var(--taste-spring), filter 220ms var(--taste-ease-out); z-index: 10; }
+    .pop.open { opacity: 1; transform: translateX(var(--px, 0px)) scale(1); pointer-events: auto; filter: blur(0px); }
+    .pop.switching { filter: blur(2.5px); }
+    .pop-list { position: relative; display: grid; gap: 1px; overflow: hidden; }
+    .item-hl { position: absolute; left: 0; right: 0; top: 0; height: 34px; border-radius: 10px; background: var(--taste-ground); opacity: 0; transition: transform 220ms var(--taste-spring), opacity 160ms ease; pointer-events: none; }
+    .item-hl.vis { opacity: 1; }
+    .item { position: relative; z-index: 1; width: 100%; height: 34px; padding: 0 11px; border: 0; border-radius: 10px; background: transparent; color: var(--taste-ink); font: 450 13px/1 var(--taste-sans); display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left; opacity: 0; transform: translateX(var(--ix, 0px)); filter: blur(4px); transition: opacity 220ms var(--taste-ease-out), transform 280ms var(--taste-spring), filter 240ms var(--taste-ease-out); }
+    .pop.open .item.in { opacity: 1; transform: translateX(0); filter: blur(0px); }
+    .k { font: 500 11px/1 var(--taste-sans); color: var(--taste-ink-soft); }
+    .sep { height: 1px; background: var(--taste-sep); margin: 5px 8px; }
+    @media (prefers-reduced-motion: reduce) { .trig-hl, .pop, .item-hl, .item { transition: none; } }
+  </style>
+  <div class="eyebrow">Menubar · hover across triggers to hand over popover</div>
+  <div class="bar-wrap">
+    <div class="bar" role="menubar">
+      <span class="trig-hl" aria-hidden="true"></span>
+      <button class="trig" type="button" role="menuitem" aria-expanded="false" data-m="file">File</button>
+      <button class="trig" type="button" role="menuitem" aria-expanded="false" data-m="edit">Edit</button>
+      <button class="trig" type="button" role="menuitem" aria-expanded="false" data-m="view">View</button>
+      <button class="trig" type="button" role="menuitem" aria-expanded="false" data-m="help">Help</button>
+    </div>
+    <div class="pop" role="menu">
+      <div class="pop-list">
+        <span class="item-hl" aria-hidden="true"></span>
+        <div class="pop-items"></div>
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup('menubar', (root) => {
+    const MENUS = {
+      file: [['New project', '⌘N'], ['Open recent', '⌘O'], ['Save copy', '⌘S'], ['Export', '⌘E']],
+      edit: [['Undo', '⌘Z'], ['Redo', '⇧⌘Z'], ['Duplicate', '⌘D']],
+      view: [['Zoom in', '⌘+'], ['Zoom out', '⌘−'], ['Reset view', '⌘0'], ['Toggle sidebar', '⌘\\']],
+      help: [['Documentation', ''], ['Shortcuts', '?'], ['Changelog', '']],
+    }
+    const bar = root.querySelector('.bar'), wrap = root.querySelector('.bar-wrap')
+    const trigs = [...root.querySelectorAll('.trig')], thl = root.querySelector('.trig-hl')
+    const pop = root.querySelector('.pop'), itemsWrap = root.querySelector('.pop-items'), ihl = root.querySelector('.item-hl')
+    const ORDER = ['file', 'edit', 'view', 'help']
+    let openKey = null
+
+    const moveTrig = (el) => {
+      thl.style.width = el.offsetWidth + 'px'
+      thl.style.transform = `translateX(${el.offsetLeft}px)`
+      thl.classList.add('vis')
+    }
+    const renderMenu = (key, el) => {
+      const prevIdx = openKey ? ORDER.indexOf(openKey) : -1
+      const nextIdx = ORDER.indexOf(key)
+      const dir = prevIdx === -1 ? 0 : (nextIdx > prevIdx ? 1 : -1)
+
+      if (prevIdx !== -1 && prevIdx !== nextIdx) {
+        pop.classList.add('switching')
+        setTimeout(() => pop.classList.remove('switching'), 110)
+      }
+
+      itemsWrap.innerHTML = ''
+      MENUS[key].forEach(([label, sc], i) => {
+        const b = document.createElement('button')
+        b.type = 'button'; b.className = 'item'; b.setAttribute('role', 'menuitem')
+        b.style.setProperty('--ix', `${dir * 16}px`)
+        b.style.transitionDelay = `${i * 28}ms`
+        b.innerHTML = `<span>${label}</span>${sc ? `<span class="k">${sc}</span>` : ''}`
+        b.addEventListener('pointerenter', () => { ihl.style.transform = `translateY(${b.offsetTop}px)`; ihl.classList.add('vis') })
+        b.addEventListener('click', () => close())
+        itemsWrap.append(b)
+      })
+      ihl.classList.remove('vis')
+      pop.style.setProperty('--px', Math.max(0, el.offsetLeft - 4) + 'px')
+      pop.classList.add('open')
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        itemsWrap.querySelectorAll('.item').forEach(it => it.classList.add('in'))
+      }))
+      trigs.forEach(t => t.setAttribute('aria-expanded', t === el ? 'true' : 'false'))
+      openKey = key
+    }
+    const close = () => {
+      pop.classList.remove('open'); thl.classList.remove('vis'); ihl.classList.remove('vis')
+      trigs.forEach(t => t.setAttribute('aria-expanded', 'false'))
+      openKey = null
+    }
+    trigs.forEach(t => {
+      t.addEventListener('pointerenter', () => {
+        moveTrig(t)
+        if (openKey && openKey !== t.dataset.m) renderMenu(t.dataset.m, t)
+      })
+      t.addEventListener('click', () => {
+        if (openKey === t.dataset.m) close()
+        else { moveTrig(t); renderMenu(t.dataset.m, t) }
+      })
+    })
+    bar.addEventListener('pointerleave', () => { if (!openKey) thl.classList.remove('vis') })
+    itemsWrap.addEventListener('pointerleave', () => ihl.classList.remove('vis'))
+    // Default open on first menu so the screenshot and first impression show the live state
+    requestAnimationFrame(() => { moveTrig(trigs[0]); renderMenu('file', trigs[0]) })
+    const onDoc = (e) => { if (!wrap.contains(e.composedPath()[0])) close() }
+    document.addEventListener('pointerdown', onDoc)
+    return () => document.removeEventListener('pointerdown', onDoc)
+  })
+</script>
+
+<!-- 5. ANIMATE UI · SELECT (220ms scale-in popup + vertical gliding highlight + stroke-draw check) -->
+<template id="select" data-name="Select · Animate UI vertical glide &amp; check draw" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-surface); padding: 44px 48px 52px; font-family: var(--taste-sans); color: var(--taste-ink); }
+    * { box-sizing: border-box; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+    .eyebrow { font: 500 11px/1 var(--taste-sans); letter-spacing: .07em; text-transform: uppercase; color: var(--taste-ink-soft); margin-bottom: 14px; }
+    .sel-wrap { position: relative; width: 256px; }
+    .sel-btn { width: 100%; height: 40px; padding: 0 14px 0 16px; border: 0; border-radius: 12px; background: var(--taste-ground); color: var(--taste-ink); font: 500 13.5px/1 var(--taste-sans); display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: background-color 180ms ease; }
+    .sel-btn:hover { background: #ececf0; }
+    .sel-btn svg { color: var(--taste-ink-soft); transition: transform 240ms var(--taste-spring); }
+    .sel-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+    .sel-btn:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 2px; }
+
+    .list { margin-top: 8px; padding: 6px; border-radius: 16px; background: #fff; box-shadow: var(--taste-shadow-lg); position: relative; transform-origin: top center; transition: opacity 220ms var(--taste-ease-out), transform 220ms var(--taste-ease-out); }
+    .list.closed { opacity: 0; transform: scale(.9); pointer-events: none; }
+    .v-hl { position: absolute; left: 6px; right: 6px; top: 6px; height: 36px; border-radius: 10px; background: var(--taste-ground); opacity: 0; transition: transform 220ms var(--taste-spring), opacity 150ms ease; pointer-events: none; }
+    .v-hl.vis { opacity: 1; }
+    .opt { position: relative; z-index: 1; width: 100%; height: 36px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--taste-ink); font: 450 13px/1 var(--taste-sans); display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left; }
+    .opt[aria-selected="true"] { font-weight: 500; color: var(--taste-accent); }
+    .chk { width: 15px; height: 15px; stroke-dasharray: 20; stroke-dashoffset: 20; opacity: 0; transition: stroke-dashoffset 300ms var(--taste-ease-out), opacity 180ms ease; }
+    .opt[aria-selected="true"] .chk { stroke-dashoffset: 0; opacity: 1; }
+
+    /* Playful animated toggle */
+    .play-box { padding: 24px; border-radius: 18px; background: var(--taste-ground); display: grid; gap: 18px; }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .t-lbl { font: 500 13.5px/18px var(--taste-sans); }
+    .t-sub { font: 400 12px/16px var(--taste-sans); color: var(--taste-ink-soft); margin-top: 2px; }
+    .play-sw { position: relative; width: 64px; height: 34px; border: 0; border-radius: 9999px; background: #dcdce2; padding: 4px; cursor: pointer; transition: background-color 300ms var(--taste-spring); display: flex; align-items: center; flex: none; }
+    .play-sw[aria-checked="true"] { background: var(--taste-accent); }
+    .play-sw:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 2px; }
+    .play-knob { width: 26px; height: 26px; border-radius: 9999px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.16); display: grid; place-items: center; color: var(--taste-ink-soft); transition: transform 360ms var(--taste-spring), width 180ms var(--taste-ease-out), color 220ms ease; }
+    .play-sw:active .play-knob { width: 32px; }
+    .play-sw[aria-checked="true"] .play-knob { transform: translateX(30px); color: var(--taste-accent); }
+    .play-sw[aria-checked="true"]:active .play-knob { transform: translateX(24px); }
+    .play-knob svg { transition: transform 360ms var(--taste-spring); }
+    .play-sw[aria-checked="true"] .play-knob svg { transform: rotate(90deg); }
+    @media (prefers-reduced-motion: reduce) { .list, .v-hl, .chk, .play-sw, .play-knob, .play-knob svg { transition: none; } }
+  </style>
+  <div class="grid">
+    <div>
+      <div class="eyebrow">Select · gliding highlight &amp; check draw</div>
+      <div class="sel-wrap">
+        <button class="sel-btn" type="button" aria-expanded="true">
+          <span class="sel-val">Spring · Crisp</span>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="list" role="listbox">
+          <span class="v-hl" aria-hidden="true"></span>
+          <button class="opt" type="button" role="option" aria-selected="true"><span>Spring · Crisp</span><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8.5l3.2 3.2 6.8-7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="opt" type="button" role="option" aria-selected="false"><span>Ease Out · Soft</span><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8.5l3.2 3.2 6.8-7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="opt" type="button" role="option" aria-selected="false"><span>Morph · Fluid</span><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8.5l3.2 3.2 6.8-7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="opt" type="button" role="option" aria-selected="false"><span>Reduced · Fade</span><svg class="chk" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8.5l3.2 3.2 6.8-7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="eyebrow">Playful Animated Toggle</div>
+      <div class="play-box">
+        <div class="toggle-row">
+          <div><div class="t-lbl">Elastic motion</div><div class="t-sub">Squash, stretch &amp; icon spin</div></div>
+          <button class="play-sw" type="button" role="switch" aria-checked="true" aria-label="Elastic motion">
+            <span class="play-knob"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2.5v11M2.5 8h11" stroke-linecap="round"/></svg></span>
+          </button>
+        </div>
+        <div class="toggle-row">
+          <div><div class="t-lbl">Auto-collapse sidebar</div><div class="t-sub">Compact icon rail on narrow screens</div></div>
+          <button class="play-sw" type="button" role="switch" aria-checked="false" aria-label="Auto-collapse sidebar">
+            <span class="play-knob"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2.5v11M2.5 8h11" stroke-linecap="round"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup('select', (root) => {
+    const btn = root.querySelector('.sel-btn'), val = root.querySelector('.sel-val')
+    const list = root.querySelector('.list'), vhl = root.querySelector('.v-hl')
+    const opts = [...root.querySelectorAll('.opt')]
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true'
+      btn.setAttribute('aria-expanded', String(!open))
+      list.classList.toggle('closed', open)
+    })
+    opts.forEach(o => {
+      o.addEventListener('pointerenter', () => { vhl.style.transform = `translateY(${o.offsetTop - 6}px)`; vhl.classList.add('vis') })
+      o.addEventListener('click', () => {
+        opts.forEach(x => x.setAttribute('aria-selected', x === o ? 'true' : 'false'))
+        val.textContent = o.querySelector('span').textContent
+      })
+    })
+    list.addEventListener('pointerleave', () => vhl.classList.remove('vis'))
+    root.querySelectorAll('.play-sw').forEach(s => s.addEventListener('click', () => {
+      s.setAttribute('aria-checked', String(s.getAttribute('aria-checked') !== 'true'))
+    }))
+  })
+</script>
+
+<!-- 6. ANIMATE UI · SIDEBAR (minimal, synchronized width transition + gliding active pill) -->
+<template id="sidebar" data-name="Sidebar · Animate UI synchronized collapsible rail" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); padding: 40px 44px; font-family: var(--taste-sans); color: var(--taste-ink); }
+    * { box-sizing: border-box; }
+    .eyebrow { font: 500 11px/1 var(--taste-sans); letter-spacing: .07em; text-transform: uppercase; color: var(--taste-ink-soft); margin-bottom: 14px; }
+    .frame { display: flex; height: 292px; border-radius: 22px; background: #fff; box-shadow: var(--taste-shadow-sm); overflow: hidden; }
+    .sb { width: 212px; background: #fafafa; padding: 14px 10px; display: flex; flex-direction: column; gap: 6px; transition: width 320ms var(--taste-morph); overflow: hidden; flex: none; }
+    .sb.collapsed { width: 62px; }
+    .sb-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 12px; }
+    .sb-brand { display: flex; align-items: center; gap: 10px; font: 600 14px/1 var(--taste-sans); white-space: nowrap; }
+    .sb-dot { width: 24px; height: 24px; border-radius: 8px; background: var(--taste-accent); color: #fff; display: grid; place-items: center; flex: none; }
+    .sb-lbl { transition: opacity 180ms ease; }
+    .sb.collapsed .sb-lbl { opacity: 0; pointer-events: none; }
+    .sb-nav { position: relative; display: grid; gap: 2px; }
+    .sb-hl { position: absolute; left: 0; right: 0; top: 0; height: 36px; border-radius: 10px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.07); transition: transform 280ms var(--taste-spring); pointer-events: none; z-index: 0; }
+    .sb-item { position: relative; z-index: 1; height: 36px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--taste-ink-soft); font: 500 13px/1 var(--taste-sans); display: flex; align-items: center; gap: 11px; cursor: pointer; white-space: nowrap; transition: color 180ms ease; }
+    .sb-item:hover, .sb-item[aria-current="page"] { color: var(--taste-ink); }
+    .sb-item svg { flex: none; }
+
+    .main { flex: 1; padding: 18px 22px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .m-head { display: flex; align-items: center; gap: 12px; }
+    .toggle-btn { width: 32px; height: 32px; border: 0; border-radius: 9px; background: var(--taste-ground); color: var(--taste-ink); display: grid; place-items: center; cursor: pointer; transition: background-color 180ms ease; }
+    .toggle-btn:hover { background: #ececf0; }
+    .toggle-btn:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 2px; }
+    .m-title { font: 500 15px/1 var(--taste-sans); }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1; }
+    .card { border-radius: 14px; background: var(--taste-ground); padding: 16px; display: grid; align-content: space-between; }
+    .c-k { font: 500 11px/1 var(--taste-sans); color: var(--taste-ink-soft); text-transform: uppercase; letter-spacing: .06em; }
+    .c-v { font: 500 22px/1 var(--taste-sans); font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: reduce) { .sb, .sb-hl, .sb-lbl { transition: none; } }
+  </style>
+  <div class="eyebrow">Sidebar · click the panel icon to collapse smoothly</div>
+  <div class="frame">
+    <aside class="sb">
+      <div class="sb-head">
+        <div class="sb-brand"><span class="sb-dot"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10" stroke-linecap="round"/></svg></span><span class="sb-lbl">Studio</span></div>
+      </div>
+      <nav class="sb-nav">
+        <span class="sb-hl" aria-hidden="true"></span>
+        <button class="sb-item" type="button" aria-current="page"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="sb-lbl">Overview</span></button>
+        <button class="sb-item" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h13" stroke-linecap="round"/></svg><span class="sb-lbl">Components</span></button>
+        <button class="sb-item" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12c3.5-5 5.5-5 8 0s4.5 5 8 0" stroke-linecap="round"/></svg><span class="sb-lbl">Motion</span></button>
+        <button class="sb-item" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2" stroke-linecap="round"/></svg><span class="sb-lbl">History</span></button>
+      </nav>
+    </aside>
+    <div class="main">
+      <div class="m-head">
+        <button class="toggle-btn" type="button" aria-label="Toggle sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+        </button>
+        <span class="m-title">Overview</span>
+      </div>
+      <div class="cards">
+        <div class="card"><span class="c-k">Components</span><span class="c-v">14</span></div>
+        <div class="card"><span class="c-k">Transition</span><span class="c-v">320ms</span></div>
+        <div class="card"><span class="c-k">Shadows</span><span class="c-v">Neutral</span></div>
+        <div class="card"><span class="c-k">Radii</span><span class="c-v">9999px</span></div>
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup('sidebar', (root) => {
+    const sb = root.querySelector('.sb'), toggle = root.querySelector('.toggle-btn')
+    const items = [...root.querySelectorAll('.sb-item')], hl = root.querySelector('.sb-hl')
+    const title = root.querySelector('.m-title')
+    toggle.addEventListener('click', () => sb.classList.toggle('collapsed'))
+    items.forEach((it, i) => it.addEventListener('click', () => {
+      hl.style.transform = `translateY(${i * 38}px)`
+      items.forEach(x => x.removeAttribute('aria-current'))
+      it.setAttribute('aria-current', 'page')
+      title.textContent = it.querySelector('.sb-lbl').textContent
+    }))
+  })
+</script>
+
+<!-- 7. ANIMATE UI · TABS (gliding highlight + smooth auto-height slide content) -->
+<template id="tabs" data-name="Tabs · Animate UI gliding highlight &amp; content slide" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-surface); padding: 44px 48px 52px; font-family: var(--taste-sans); color: var(--taste-ink); }
+    * { box-sizing: border-box; }
+    .eyebrow { font: 500 11px/1 var(--taste-sans); letter-spacing: .07em; text-transform: uppercase; color: var(--taste-ink-soft); margin-bottom: 14px; }
+    .list { position: relative; display: inline-flex; padding: 4px; border-radius: 9999px; background: var(--taste-ground); gap: 2px; }
+    .hl { position: absolute; top: 4px; left: 0; height: 34px; border-radius: 9999px; background: #fff; box-shadow: 0 2px 8px -2px rgba(0,0,0,.10); transition: transform 340ms var(--taste-spring), width 320ms var(--taste-spring); pointer-events: none; z-index: 0; }
+    .tab { position: relative; z-index: 1; height: 34px; padding: 0 16px; border: 0; border-radius: 9999px; background: transparent; color: var(--taste-ink-soft); font: 500 13px/34px var(--taste-sans); cursor: pointer; transition: color 200ms ease; }
+    .tab:hover { color: var(--taste-ink); }
+    .tab[aria-selected="true"] { color: var(--taste-ink); }
+    .tab:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 2px; }
+
+    .contents { position: relative; margin-top: 16px; border-radius: 18px; background: var(--taste-ground); overflow: hidden; transition: height 320ms var(--taste-morph); }
+    .pane { padding: 22px 24px; font: 400 13.5px/21px var(--taste-sans); color: var(--taste-ink-soft); position: absolute; inset: 0 0 auto 0; opacity: 0; transform: translateX(14px); pointer-events: none; transition: opacity 240ms var(--taste-ease-out), transform 300ms var(--taste-spring); }
+    .pane.active { opacity: 1; transform: none; pointer-events: auto; position: relative; }
+    .pane strong { display: block; color: var(--taste-ink); font-weight: 500; margin-bottom: 4px; font-size: 14.5px; }
+    @media (prefers-reduced-motion: reduce) { .hl, .contents, .pane { transition: none; } }
+  </style>
+  <div class="eyebrow">Tabs · gliding pill highlight &amp; animated panel height</div>
+  <div class="list" role="tablist">
+    <span class="hl" aria-hidden="true"></span>
+    <button class="tab" type="button" role="tab" aria-selected="true">Overview</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Motion</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Tokens</button>
+    <button class="tab" type="button" role="tab" aria-selected="false">Usage</button>
+  </div>
+  <div class="contents">
+    <div class="pane active"><strong>Overview</strong>One shared highlight glides horizontally behind every tab trigger while panels crossfade seamlessly.</div>
+    <div class="pane"><strong>Motion curves</strong>Popups enter over 220ms ease-out from scale(0.9). Staggered menu rows appear 33ms apart. Checkmarks draw smoothly via stroke-dashoffset over 300ms.</div>
+    <div class="pane"><strong>Tokens</strong>Pure white surfaces separated by #F5F5F7 off-white planes.</div>
+    <div class="pane"><strong>Usage</strong>Pair the Menubar, Select, Sidebar, and Tabs primitives directly with reduced-motion fallbacks included by default.</div>
+  </div>
+</template>
+<script>
+  taste.setup('tabs', (root) => {
+    const tabs = [...root.querySelectorAll('.tab')], hl = root.querySelector('.hl')
+    const panes = [...root.querySelectorAll('.pane')]
+    const move = (i) => {
+      const t = tabs[i]
+      hl.style.width = t.offsetWidth + 'px'
+      hl.style.transform = `translateX(${t.offsetLeft}px)`
+      tabs.forEach((x, idx) => x.setAttribute('aria-selected', idx === i ? 'true' : 'false'))
+      panes.forEach((p, idx) => p.classList.toggle('active', idx === i))
+    }
+    const raf = requestAnimationFrame(() => move(0))
+    tabs.forEach((t, i) => t.addEventListener('click', () => move(i)))
+    return () => cancelAnimationFrame(raf)
+  })
+</script>
+
+<!-- 8. APPLICATION — clean Share dialog -->
+<template id="application" data-name="Application · clean share dialog" data-w="500">
+  <style>
+    :host { display: block; background: var(--taste-ground); padding: 48px 36px; font-family: var(--taste-sans); color: var(--taste-ink); }
+    .dialog { background: #fff; border-radius: 24px; padding: 26px; box-shadow: var(--taste-shadow-lg); display: grid; gap: 22px; }
+    .head { display: flex; align-items: center; justify-content: space-between; }
+    h3 { margin: 0; font: 500 17px/22px var(--taste-sans); letter-spacing: -.016em; }
+    .close { width: 32px; height: 32px; border: 0; border-radius: 9999px; background: var(--taste-ground); color: var(--taste-ink-soft); cursor: pointer; display: grid; place-items: center; transition: background-color 180ms ease, color 180ms ease; }
+    .close:hover { background: #e9e9ed; color: var(--taste-ink); }
+    .close:focus-visible, .btn:focus-visible, input:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 2px; }
+    .link-box { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 14px; border-radius: 9999px; background: var(--taste-ground); }
+    input { flex: 1; border: 0; background: transparent; font: 400 13px/1 var(--taste-sans); color: var(--taste-ink); min-width: 0; }
+    .copy { height: 32px; padding: 0 14px; border: 0; border-radius: 9999px; background: #fff; color: var(--taste-ink); font: 500 12.5px/1 var(--taste-sans); cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.06); transition: background-color 180ms ease; }
+    .copy:hover { background: #f9f9fb; }
+    .seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 9999px; background: var(--taste-ground); }
+    .seg-bg { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 9999px; background: #fff; box-shadow: 0 2px 6px -2px rgba(0,0,0,.10); transition: transform 320ms var(--taste-morph); }
+    .seg button { position: relative; z-index: 1; height: 32px; border: 0; border-radius: 9999px; background: transparent; color: var(--taste-ink-soft); font: 500 13px/1 var(--taste-sans); cursor: pointer; transition: color 180ms ease; }
+    .seg button[aria-pressed="true"] { color: var(--taste-ink); }
+    .foot { display: flex; justify-content: flex-end; gap: 8px; }
+    .btn { height: 36px; padding: 0 18px; border: 0; border-radius: 9999px; font: 500 13px/1 var(--taste-sans); cursor: pointer; transition: background-color 180ms ease; }
+    .ghost { background: var(--taste-ground); color: var(--taste-ink); }
+    .ghost:hover { background: #e9e9ed; }
+    .primary { background: var(--taste-accent); color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.10); }
+    .primary:hover { background: var(--taste-accent-hover); }
+    @media (prefers-reduced-motion: reduce) { .seg-bg, .btn, .copy, .close { transition: none; } }
+  </style>
+  <div class="dialog">
+    <div class="head">
+      <h3>Share project</h3>
+      <button class="close" type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="link-box">
+      <input type="text" value="studio.design/s/animate-ui-system" readonly aria-label="Share link">
+      <button class="copy" type="button">Copy</button>
+    </div>
+    <div class="seg" role="group" aria-label="Access">
+      <span class="seg-bg" aria-hidden="true"></span>
+      <button type="button" aria-pressed="true">Anyone with link</button>
+      <button type="button" aria-pressed="false">Team only</button>
+    </div>
+    <div class="foot">
+      <button class="btn ghost" type="button">Cancel</button>
+      <button class="btn primary done" type="button">Done</button>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup('application', (root) => {
+    const segs = [...root.querySelectorAll('.seg button')], bg = root.querySelector('.seg-bg')
+    segs.forEach((s, i) => s.addEventListener('click', () => {
+      bg.style.transform = `translateX(${i * 100}%)`
+      segs.forEach(x => x.setAttribute('aria-pressed', x === s ? 'true' : 'false'))
+    }))
+    const copy = root.querySelector('.copy')
+    copy.addEventListener('click', () => {
+      copy.textContent = 'Copied'
+      setTimeout(() => { copy.textContent = 'Copy' }, 1400)
+    })
+  })
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# Where to look for visual and pattern references, by question. Procedure: ../intelligence/moodboards-and-visual-artifacts.md
+# References inform; they are never copied. Third-party imagery stays local and credited.
+
+by_question:
+  how_do_competitors_present_themselves:
+    - tool: WebSearch → competitor URLs → find-references `sites` / measure.mjs `shot`
+      note: Discard consent-wall, blank and expired captures (seen in tests 2026-12-27).
+  how_do_software_products_solve_this_pattern:
+    - tool: 21st `find` (type site / screen / flow / component)
+      note: Strong for SaaS, AI, dashboards; weak for local services — an automotive query returned only SaaS heroes.
+  what_in_the_world_carries_this_quality:
+    - tool: find-references `museum`, `gallery <page found via WebSearch>`, `vam`, `nasa`
+      note: `museum` returned results in tests; `commons` returned 0 — retry once, then switch to `gallery`.
+  what_exactly_makes_this_reference_work:
+    - tool: extract-taste → taste/<slug>/ canvas (measured values in real code)
+  what_is_the_user_already_known_to_like:
+    - tool: 21st `taste_recall`; existing canvases in taste/ (e.g. taste/vibrant-design/decisions.md)
+
+catalogues:
+  - name: 21st.dev
+    url: https://21st.dev
+    role: Product screens, site sections, components, hosted canvases, Taste.
+  - name: Craftwork
+    url: https://craftwork.design/components
+    role: Curated UI blocks and assets; skills catalogue at https://craftwork.design/skills (items unverified).
+  - name: Animate UI
+    url: https://animate-ui.com
+    role: Reference for motion-enhanced primitive behaviour.
+  - name: UI Skills registry
+    url: https://github.com/ibelick/ui-skills
+    role: Skill catalogue — `npx -y ui-skills list` / `get <slug>`.

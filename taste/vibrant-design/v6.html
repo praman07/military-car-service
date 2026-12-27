@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · vibrant.design — refined white &amp; blue motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap">
+<style>
+  @property --surface-top { syntax: "<color>"; inherits: false; initial-value: #0000; }
+  @property --surface-bottom { syntax: "<color>"; inherits: false; initial-value: #0000; }
+
+  :root {
+    --canvas: #f2f4f8;
+    --canvas-ink: #6b7280;
+    --canvas-ink-strong: #171717;
+    --canvas-panel: rgba(255, 255, 255, .92);
+    --canvas-line: rgba(0, 0, 0, .08);
+  }
+
+  :root {
+    --taste-ground: #f7f7f8;
+    --taste-surface: #ffffff;
+    --taste-accent: #3074fe;
+    --taste-accent-lit: #3f80ff;
+    --taste-accent-deep: #2867f2;
+    --taste-accent-ring: #1a4bc2;
+    --taste-ink: #171717;
+    --taste-ink-soft: #71717a;
+    --taste-line: rgba(0, 0, 0, .08);
+    --taste-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --taste-ease: cubic-bezier(.215, .61, .355, 1);
+    --taste-morph: cubic-bezier(.32, .72, 0, 1);
+    --taste-spring: cubic-bezier(.22, 1.32, .36, 1);
+    --taste-card: cubic-bezier(.23, 1, .32, 1);
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+From:     v5
+Change:   refined taste — fewer screens, generous whitespace, crisp icons, spring pill morphs, no blue-tinted divs or 2D push-down buttons
+TASTE · vibrant.design (White & Blue UI Grammar)
+Source:   https://vibrant.design/ · motion grammar from animate-ui.com & keyframery.com · updated 2026-12-26
+Feels:    airy, architectural gallery chrome; pure white grounds, one electric cobalt accent, deliberate whitespace
+Rules:    - Surfaces: #ffffff and #f7f7f8 only. No blue-washed divs, no tinted option rows, no shaded active tab fills.
+          - Ink #171717 / #71717a; single accent #3074fe (flat, no dark-blue bottom edge on buttons).
+          - Inter Variable: hero 500 22/25.3 (-0.015em), UI 500 13–14px, compact 12.8px, kbd 10px.
+          - Controls: h 32px / px 14px / r 10px; utility 28px / r 8px; pills h 31.5px / r 9999px.
+          - Motion: pill indicators glide with spring (.22,1.32,.36,1) + width morph (.32,.72,0,1);
+            hover activates a directional shimmer, icon swap or hairline bloom — never a 2D push-down.
+          - Icons: large 24–44px crafted glyphs and dual-tool compositions, drawn as crisp 1.5–2px SVGs.
+Swaps:    Inter Variable (Google Fonts open-licensed match)
+Avoid:    blue-tinted backgrounds, dark-blue button bottoms, generic tiny glyphs, 2D press-down buttons, heavy shadows, weights > 600
+-->
+
+<!-- 1. PALETTE -->
+<template id="palette" data-name="Palette · white surfaces and cobalt" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .in { padding: 48px 48px 52px; display: grid; gap: 34px; }
+    .eyebrow { font: 500 11px/1 var(--taste-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--taste-ink-soft); }
+    h1 { margin: 12px 0 0; font: 500 28px/33px var(--taste-sans); letter-spacing: -.025em; }
+    .lead { margin: 12px 0 0; max-width: 440px; font: 400 14px/21px var(--taste-sans); color: var(--taste-ink-soft); }
+    .swatches { display: flex; gap: 14px; }
+    .sw { flex: 1; display: grid; gap: 10px; }
+    .chip { height: 64px; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.07); transition: transform 260ms var(--taste-spring), box-shadow 260ms ease; cursor: pointer; }
+    .sw:hover .chip { transform: translateY(-3px); box-shadow: 0 6px 16px -6px rgba(16,54,160,.22), inset 0 0 0 1px rgba(48,116,254,.28); }
+    .hex { font: 500 11px/1 var(--taste-sans); color: var(--taste-ink); font-variant-numeric: tabular-nums; }
+    .role { font: 400 11px/15px var(--taste-sans); color: var(--taste-ink-soft); }
+    @media (prefers-reduced-motion: reduce) { .chip { transition: none; } }
+  </style>
+  <div class="in">
+    <div><div class="eyebrow">White &amp; Blue · Grammar</div><h1>Calm surfaces, precise motion.</h1><p class="lead">Pure white grounds, one cobalt accent, generous whitespace.</p></div>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#ffffff"></div><span class="hex">#FFFFFF</span><span class="role">Surface</span></div>
+      <div class="sw"><div class="chip" style="background:#f7f7f8"></div><span class="hex">#F7F7F8</span><span class="role">Ground · controls</span></div>
+      <div class="sw"><div class="chip" style="background:#71717a"></div><span class="hex">#71717A</span><span class="role">Secondary ink</span></div>
+      <div class="sw"><div class="chip" style="background:#171717"></div><span class="hex">#171717</span><span class="role">Primary ink</span></div>
+      <div class="sw"><div class="chip" style="background:#3074fe"></div><span class="hex">#3074FE</span><span class="role">Cobalt accent</span></div>
+    </div>
+  </div>
+</template>
+
+<!-- 2. FONTS -->
+<template id="fonts" data-name="Fonts · Inter Variable 400 to 600" data-w="540">
+  <style>
+    :host { display: block; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .in { padding: 48px 48px 52px; display: grid; gap: 28px; }
+    .eyebrow { font: 500 11px/1 var(--taste-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--taste-ink-soft); }
+    .card { padding: 28px; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,.07); display: grid; gap: 18px; }
+    .name { font: 500 22px/26px var(--taste-sans); letter-spacing: -.02em; }
+    .weights { display: flex; gap: 24px; font: 400 13px/18px var(--taste-sans); color: var(--taste-ink-soft); }
+    .w5 { font-weight: 500; color: var(--taste-ink); }
+    .w6 { font-weight: 600; color: var(--taste-ink); }
+    .uses { font: 400 12px/18px var(--taste-sans); color: var(--taste-ink-soft); }
+  </style>
+  <div class="in">
+    <div class="eyebrow">Typography</div>
+    <div class="card">
+      <div class="name">Inter Variable</div>
+      <div class="weights"><span>400 Regular</span><span class="w5">500 Medium</span><span class="w6">600 Semibold</span></div>
+      <div class="uses">Headings 500 · UI labels and buttons 500 · body 400 · brand mark 600. Optical size 14–32, tracking −0.015em on headings.</div>
+    </div>
+  </div>
+</template>
+
+<!-- 3. TYPE SCALE -->
+<template id="type-scale" data-name="Type scale · compact UI hierarchy" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .in { padding: 44px 48px 52px; display: grid; gap: 22px; }
+    .eyebrow { font: 500 11px/1 var(--taste-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--taste-ink-soft); }
+    .row { display: grid; grid-template-columns: 180px 1fr; gap: 20px; align-items: baseline; padding: 14px 0; border-top: 1px solid rgba(0,0,0,.06); }
+    .meta { font: 400 11.5px/16px var(--taste-sans); color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; }
+    .h1 { font: 500 24px/29px var(--taste-sans); letter-spacing: -.02em; }
+    .h2 { font: 500 17px/23px var(--taste-sans); letter-spacing: -.018em; }
+    .ui { font: 500 13.5px/20px var(--taste-sans); }
+    .body { font: 400 13px/19px var(--taste-sans); color: var(--taste-ink-soft); }
+    .cap { font: 500 10px/15px var(--taste-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--taste-ink-soft); }
+  </style>
+  <div class="in">
+    <div class="eyebrow">Type Scale · role · weight · size/line · tracking</div>
+    <div class="row"><span class="meta">Heading · 500 · 24/29 · −0.02em</span><span class="h1">Pure white &amp; blue</span></div>
+    <div class="row"><span class="meta">Dialog · 500 · 17/23 · −0.018em</span><span class="h2">Export control sheet</span></div>
+    <div class="row"><span class="meta">Control · 500 · 13.5/20 · 0</span><span class="ui">Save style · Copy sheet</span></div>
+    <div class="row"><span class="meta">Body · 400 · 13/19 · 0</span><span class="body">Tactile bevels, spring pill morphs, quiet shimmer.</span></div>
+    <div class="row"><span class="meta">Caption · 500 · 10/15 · +0.08em</span><span class="cap">Motion System</span></div>
+  </div>
+</template>
+
+<!-- 2. SIGNATURE CONTROL BAR — tactile chrome, spring pill, large craft icons -->
+<template id="signature" data-name="Signature · control bar with gliding pill and dual-tool icons" data-w="960">
+  <style>
+    :host { display: block; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); overflow: hidden; }
+    * { box-sizing: border-box; }
+    .topbar { height: 58px; padding: 0 28px; display: flex; align-items: center; gap: 28px; border-bottom: 1px solid rgba(0,0,0,.055); }
+    .mark { display: inline-flex; align-items: center; gap: 10px; font: 600 16px/1 var(--taste-sans); letter-spacing: -.02em; flex: none; }
+    .dot-mark { width: 20px; height: 20px; border-radius: 6px; background: var(--taste-accent); display: grid; place-items: center; color: #fff; }
+    .dot-mark svg { transition: transform 320ms var(--taste-spring); }
+    .mark:hover .dot-mark svg { transform: rotate(90deg); }
+    .nav { display: flex; gap: 22px; font: 500 13px/19.5px var(--taste-sans); color: var(--taste-ink-soft); }
+    .nav span { cursor: pointer; transition: color 160ms ease; white-space: nowrap; position: relative; }
+    .nav span::after { content: ""; position: absolute; left: 0; right: 0; bottom: -19px; height: 1px; background: var(--taste-accent); transform: scaleX(0); transform-origin: left; transition: transform 260ms var(--taste-morph); }
+    .nav span:hover { color: var(--taste-ink); }
+    .nav span:hover::after { transform: scaleX(1); }
+    .spacer { flex: 1; }
+    .right { display: flex; align-items: center; gap: 10px; flex: none; }
+    .search { display: inline-flex; align-items: center; gap: 9px; width: 184px; height: 32px; padding: 0 6px 0 11px; border: 0; border-radius: 10px; background: #f7f7f8; color: var(--taste-ink-soft); font: 400 13px/19.5px var(--taste-sans); cursor: pointer; transition: background-color 160ms ease, box-shadow 220ms ease; }
+    .search:hover { box-shadow: 0 0 0 1px rgba(48,116,254,.3); color: var(--taste-ink); }
+    .search svg { flex: none; }
+    .search span { flex: 1; text-align: left; white-space: nowrap; }
+    .kbd { height: 16px; padding: 0 5px; display: inline-flex; align-items: center; border-radius: 5px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); font: 500 10px/15px var(--taste-sans); color: var(--taste-ink-soft); }
+
+    .icon-sq { width: 32px; height: 32px; border: 0; border-radius: 10px; background: #fff; color: var(--taste-ink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 0 0 1px rgba(0,0,0,.1); transition: box-shadow 220ms ease, color 220ms ease; }
+    .icon-sq svg { transition: transform 280ms var(--taste-spring); }
+    .icon-sq:hover { box-shadow: 0 0 0 1px rgba(48,116,254,.42); color: var(--taste-accent); }
+    .icon-sq:hover svg { transform: rotate(90deg) scale(1.08); }
+    .icon-sq:focus-visible, .search:focus-visible, .t-btn:focus-visible { outline: 0; box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(48,116,254,.45); }
+
+    .t-btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 32px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; font: 500 13.5px/20px var(--taste-sans); white-space: nowrap; cursor: pointer; overflow: hidden; }
+    .t-btn::before { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; background: var(--bg); box-shadow: var(--ring); }
+    .t-btn::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(105deg, transparent 25%, rgba(255,255,255,.34) 50%, transparent 75%); background-size: 240% 100%; background-position: 140% 0; transition: background-position 600ms var(--taste-ease); pointer-events: none; }
+    .t-btn:hover::after { background-position: -40% 0; }
+    .t-btn svg { position: relative; transition: transform 260ms var(--taste-spring); }
+    .t-btn:hover svg { transform: translate(2px, -1px); }
+    .t-primary { color: #fff; --bg: var(--taste-accent); --ring: 0 0 0 1px rgba(26,75,194,.25), 0 1px 2px rgba(48,116,254,.2); }
+    .t-primary:hover { --bg: #2468f5; }
+    .t-outline { color: var(--taste-ink); --bg: #fff; --ring: 0 0 0 1px rgba(0,0,0,.09), 0 1px 2px rgba(0,0,0,.03); }
+    .t-outline:hover { --bg: #fafafa; --ring: 0 0 0 1px rgba(48,116,254,.3), 0 1px 2px rgba(48,116,254,.08); }
+
+    .rail { height: 64px; padding: 0 28px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid rgba(0,0,0,.045); }
+    .pills { position: relative; display: flex; gap: 4px; align-items: center; }
+    .pill-ind { position: absolute; top: 0; left: 0; height: 31.5px; border-radius: 9999px; background: #fff; box-shadow: 0 0 0 1px rgba(48,116,254,.45), 0 2px 6px -1px rgba(48,116,254,.18); transition: transform 380ms var(--taste-spring), width 320ms var(--taste-morph); pointer-events: none; z-index: 0; }
+    .pill { position: relative; z-index: 1; height: 31.5px; padding: 6px 14px; border: 0; border-radius: 9999px; background: transparent; color: var(--taste-ink-soft); font: 500 13px/19.5px var(--taste-sans); cursor: pointer; transition: color 200ms ease; }
+    .pill:hover { color: var(--taste-ink); }
+    .pill[aria-pressed="true"] { color: var(--taste-accent); }
+    .pill:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 2px; }
+    .t-btn.xs { height: 28px; padding: 0 11px; border-radius: 8px; font-size: 12.5px; }
+
+    .body { padding: 52px 28px 60px; display: grid; grid-template-columns: 320px 1fr; gap: 56px; align-items: start; }
+    .intro .eyebrow { color: var(--taste-accent); }
+    .intro h2 { margin: 14px 0 0; font: 500 24px/29px var(--taste-sans); letter-spacing: -.02em; }
+    .intro p { margin: 14px 0 28px; font: 400 14px/21px var(--taste-sans); color: var(--taste-ink-soft); }
+    .cta-row { display: flex; gap: 10px; }
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 4px; }
+    .slot { position: relative; height: 178px; border-radius: 12px; background: #fff; border: 0; padding: 16px; display: grid; align-content: space-between; justify-items: start; text-align: left; cursor: pointer; box-shadow: 0 0 0 1px rgba(0,0,0,.06); transition: box-shadow 260ms var(--taste-card), transform 260ms var(--taste-card); }
+    .slot:hover { box-shadow: 0 0 0 1px rgba(48,116,254,.35), 0 10px 24px -12px rgba(48,116,254,.25); transform: translateY(-2px); }
+    .slot[data-selected] { box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--taste-accent); }
+    .slot:focus-visible { outline: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--taste-accent); }
+    .slot-ic { width: 44px; height: 44px; border-radius: 11px; background: #f7f7f8; display: grid; place-items: center; color: var(--taste-ink); transition: background-color 220ms ease, color 220ms ease, transform 260ms var(--taste-spring); }
+    .slot:hover .slot-ic, .slot[data-selected] .slot-ic { background: #fff; color: var(--taste-accent); box-shadow: 0 0 0 1px rgba(48,116,254,.28); transform: scale(1.06); }
+    .slot-t { display: block; font: 500 13px/18px var(--taste-sans); }
+    .slot-s { display: block; font: 400 11.5px/16px var(--taste-sans); color: var(--taste-ink-soft); margin-top: 3px; }
+    @media (prefers-reduced-motion: reduce) { .pill-ind, .t-btn::after, .slot, .slot-ic, .dot-mark svg, .icon-sq svg, .nav span::after, .t-btn svg { transition: none; } }
+  </style>
+  <div class="shell">
+    <div class="topbar">
+      <div class="mark"><span class="dot-mark"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10" stroke-linecap="round"/></svg></span>Cobalt</div>
+      <div class="nav"><span>Systems</span><span>Controls</span><span>Motion</span><span>Tokens</span></div>
+      <div class="spacer"></div>
+      <div class="right">
+        <button class="search" type="button" aria-label="Search designs">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L13.5 13.5" stroke-linecap="round"/></svg>
+          <span>Search designs</span><kbd class="kbd">⌘K</kbd>
+        </button>
+        <button class="icon-sq" type="button" aria-label="New design">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="11" height="11" rx="2.5"/><path d="M8 5.5v5M5.5 8h5" stroke-linecap="round"/></svg>
+        </button>
+        <button class="t-btn t-primary" type="button">Sign up<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11L11 5M6 5h5v5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <div class="rail">
+      <div class="pills">
+        <span class="pill-ind" aria-hidden="true"></span>
+        <button class="pill" type="button" aria-pressed="true">Home</button>
+        <button class="pill" type="button" aria-pressed="false">Buttons</button>
+        <button class="pill" type="button" aria-pressed="false">Shimmer</button>
+        <button class="pill" type="button" aria-pressed="false">Morphs</button>
+        <button class="pill" type="button" aria-pressed="false">Tooltips</button>
+      </div>
+      <div class="spacer"></div>
+      <button class="t-btn xs t-outline" type="button">Latest</button>
+    </div>
+    <div class="body">
+      <div class="intro">
+        <div class="eyebrow">Motion System</div>
+        <h2>Pure white &amp; blue UI grammar</h2>
+        <p>Tactile bevels, spring pill morphs, and quiet shimmer — measured to the pixel.</p>
+        <div class="cta-row">
+          <button class="t-btn t-outline" type="button"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="11" height="11" rx="2.5"/><circle cx="6" cy="6" r=".9" fill="currentColor"/><circle cx="10" cy="10" r=".9" fill="currentColor"/></svg>Preview</button>
+          <button class="t-btn t-primary" type="button"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4H11l2 2v6.5A1.5 1.5 0 0 1 11.5 14h-7A1.5 1.5 0 0 1 3 12.5v-7z"/><path d="M6 8h4M6 10.5h3"/></svg>Open Tokens</button>
+        </div>
+      </div>
+      <div class="slots">
+        <button class="slot" type="button" data-selected>
+          <span class="slot-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 9v11" stroke-linecap="round"/><circle cx="5.6" cy="6.5" r=".8" fill="currentColor" stroke="none"/><circle cx="8.2" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg></span>
+          <span><span class="slot-t">Bevel</span><span class="slot-s">Tactile edges</span></span>
+        </button>
+        <button class="slot" type="button">
+          <span class="slot-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12c3.5-5 5.5-5 8 0s4.5 5 8 0" stroke-linecap="round"/><path d="M4 17c3.5-5 5.5-5 8 0s4.5 5 8 0" stroke-linecap="round" opacity=".4"/></svg></span>
+          <span><span class="slot-t">Shimmer</span><span class="slot-s">Cobalt sweep</span></span>
+        </button>
+        <button class="slot" type="button">
+          <span class="slot-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke-linecap="round"/><circle cx="12" cy="12" r="3.5"/></svg></span>
+          <span><span class="slot-t">Morph</span><span class="slot-s">Spring curves</span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup('signature', (root) => {
+    const pills = [...root.querySelectorAll('.pill')], ind = root.querySelector('.pill-ind')
+    const slots = [...root.querySelectorAll('.slot')]
+    const move = (btn) => {
+      ind.style.width = btn.offsetWidth + 'px'
+      ind.style.transform = `translateX(${btn.offsetLeft}px)`
+      pills.forEach(p => p.setAttribute('aria-pressed', p === btn ? 'true' : 'false'))
+    }
+    const raf = requestAnimationFrame(() => move(pills[0]))
+    pills.forEach(p => p.addEventListener('click', () => move(p)))
+    slots.forEach(s => s.addEventListener('click', () => {
+      slots.forEach(x => x.removeAttribute('data-selected'))
+      s.setAttribute('data-selected', '')
+    }))
+    return () => cancelAnimationFrame(raf)
+  })
+</script>
+
+<!-- 3. BUTTONS — crisp flat cobalt, no dark-blue bottom, hover shimmer & dual-tool icons -->
+<template id="buttons" data-name="Buttons · flat cobalt, shimmer sweeps and dual-tool icons" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .in { padding: 46px 48px 52px; display: grid; gap: 30px; }
+    .eyebrow { font: 500 11px/1 var(--taste-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--taste-ink-soft); }
+    .grid { display: flex; flex-wrap: wrap; gap: 24px 26px; align-items: start; }
+    .cell { flex: 0 0 auto; display: grid; gap: 10px; justify-items: start; }
+    .cap { font: 500 11px/1 var(--taste-sans); color: var(--taste-ink-soft); }
+    .b { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border: 0; border-radius: 10px; font: 500 13px/1 var(--taste-sans); cursor: pointer; overflow: hidden; white-space: nowrap; }
+    .b::before { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; background: var(--bg); box-shadow: var(--ring); transition: background-color 180ms ease, box-shadow 220ms ease; }
+    .b::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.38) 50%, transparent 70%); background-size: 240% 100%; background-position: 150% 0; transition: background-position 620ms var(--taste-ease); pointer-events: none; }
+    .b:hover::after { background-position: -50% 0; }
+    .b svg { transition: transform 280ms var(--taste-spring); }
+    .b:hover svg { transform: translateX(2px); }
+    .b-primary { color: #fff; --bg: var(--taste-accent); --ring: 0 1px 2px rgba(48,116,254,.18); }
+    .b-primary:hover { --bg: #2468f5; --ring: 0 2px 10px -2px rgba(48,116,254,.45); }
+    .b-outline { color: var(--taste-ink); --bg: #fff; --ring: 0 0 0 1px rgba(0,0,0,.09); }
+    .b-outline:hover { --bg: #fafafa; --ring: 0 0 0 1px rgba(48,116,254,.32); color: var(--taste-accent); }
+    .b-ghost { color: var(--taste-ink-soft); --bg: transparent; --ring: 0 0 0 1px transparent; }
+    .b-ghost:hover { color: var(--taste-accent); --bg: #fff; --ring: 0 0 0 1px rgba(0,0,0,.08); }
+    .b-icon { width: 32px; padding: 0; justify-content: center; }
+    .b-icon:hover svg { transform: rotate(90deg) scale(1.08); }
+    .b:focus-visible { outline: 0; box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(48,116,254,.45); }
+    .ruler { display: flex; align-items: center; gap: 14px; padding-top: 22px; border-top: 1px solid rgba(0,0,0,.06); font: 400 11.5px/16px var(--taste-sans); color: var(--taste-ink-soft); }
+    .ruler strong { color: var(--taste-ink); font-weight: 500; }
+    @media (prefers-reduced-motion: reduce) { .b::after, .b svg, .b::before { transition: none; } }
+  </style>
+  <div class="in">
+    <div class="eyebrow">Control States</div>
+    <div class="grid">
+      <div class="cell">
+        <button class="b b-primary" type="button"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="10" height="8" rx="2"/><path d="M5.5 5V3.8A1.3 1.3 0 0 1 6.8 2.5h2.4A1.3 1.3 0 0 1 10.5 3.8V5" stroke-linecap="round"/></svg>Export<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11L11 5M6 5h5v5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span class="cap">Primary · flat cobalt</span>
+      </div>
+      <div class="cell">
+        <button class="b b-outline" type="button"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/><path d="M10.5 5.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5"/></svg>Copy CSS</button>
+        <span class="cap">Outline · shimmer hover</span>
+      </div>
+      <div class="cell">
+        <button class="b b-ghost" type="button">Cancel</button>
+        <span class="cap">Ghost · quiet</span>
+      </div>
+      <div class="cell">
+        <button class="b b-outline b-icon" type="button" aria-label="Add layer"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10" stroke-linecap="round"/></svg></button>
+        <span class="cap">Icon square · 32 × 32</span>
+      </div>
+    </div>
+    <div class="ruler"><strong>32px</strong> height · <strong>14px</strong> padding · <strong>10px</strong> radius · <strong>1px</strong> hairline ring · cobalt <strong>#3074FE</strong>, no bottom bevel</div>
+  </div>
+</template>
+
+<!-- 4. PILL MORPHS — proper spring geometry, hover bloom, no flat blue fills -->
+<template id="pills" data-name="Morphs · spring pill rail, white gliding thumb and expanding action" data-w="680">
+  <style>
+    :host { display: block; position: relative; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .in { padding: 46px 48px 56px; display: grid; gap: 34px; }
+    .eyebrow { font: 500 11px/1 var(--taste-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--taste-ink-soft); }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .rail { position: relative; display: inline-flex; gap: 4px; }
+    .ind { position: absolute; top: 0; left: 0; height: 31.5px; border-radius: 9999px; background: #fff; box-shadow: 0 0 0 1px rgba(48,116,254,.48), 0 2px 8px -2px rgba(48,116,254,.22); transition: transform 380ms var(--taste-spring), width 300ms var(--taste-morph); pointer-events: none; }
+    .p { position: relative; z-index: 1; height: 31.5px; padding: 6px 14px; border: 0; border-radius: 9999px; background: transparent; color: var(--taste-ink-soft); font: 500 13px/19.5px var(--taste-sans); cursor: pointer; transition: color 200ms ease; }
+    .p:hover { color: var(--taste-ink); }
+    .p[aria-pressed="true"] { color: var(--taste-accent); }
+    .p:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 2px; }
+
+    .seg { position: relative; display: inline-flex; padding: 3px; border-radius: 10px; background: #f7f7f8; box-shadow: inset 0 0 0 1px rgba(0,0,0,.05); }
+    .seg-thumb { position: absolute; top: 3px; left: 0; height: 26px; border-radius: 7px; background: #fff; box-shadow: 0 0 0 1px rgba(48,116,254,.32), 0 1px 3px rgba(0,0,0,.06); transition: transform 380ms var(--taste-spring), width 300ms var(--taste-morph); pointer-events: none; }
+    .s { position: relative; z-index: 1; height: 26px; padding: 0 13px; border: 0; border-radius: 7px; background: transparent; color: var(--taste-ink-soft); font: 500 12.5px/26px var(--taste-sans); cursor: pointer; transition: color 180ms ease; }
+    .s:hover { color: var(--taste-ink); }
+    .s[aria-pressed="true"] { color: var(--taste-accent); }
+    .s:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 2px; }
+
+    .exp-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0; height: 32px; width: 32px; padding: 0; overflow: hidden; border: 0; border-radius: 9999px; background: var(--taste-accent); color: #fff; font: 500 12.8px/1 var(--taste-sans); white-space: nowrap; cursor: pointer; box-shadow: 0 1px 2px rgba(48,116,254,.2); transition: width 360ms var(--taste-morph), gap 280ms var(--taste-morph), padding 360ms var(--taste-morph), background-color 200ms ease; }
+    .exp-btn:hover { background: #2468f5; }
+    .exp-btn.is-open { width: 124px; gap: 8px; padding: 0 14px; }
+    .exp-btn svg { flex: none; transition: transform 320ms var(--taste-spring); }
+    .exp-btn:hover svg { transform: rotate(90deg); }
+    .exp-btn span { opacity: 0; transform: translateX(-6px); transition: opacity 180ms ease, transform 280ms var(--taste-morph); }
+    .exp-btn.is-open span { opacity: 1; transform: none; }
+    .exp-btn:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 3px; }
+    .pause { position: absolute; right: 22px; bottom: 18px; font: 500 11.5px var(--taste-sans); background: #fff; border: 0; border-radius: 7px; padding: 5px 10px; color: var(--taste-ink-soft); cursor: pointer; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+    .pause:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { .ind, .seg-thumb, .exp-btn, .exp-btn span { transition: none; } }
+  </style>
+  <div class="in">
+    <div class="eyebrow">Pill Morphs · 380ms spring + 300ms width</div>
+    <div class="row">
+      <div class="rail">
+        <span class="ind"></span>
+        <button class="p" type="button" aria-pressed="true">Home</button>
+        <button class="p" type="button" aria-pressed="false">Micro-interactions</button>
+        <button class="p" type="button" aria-pressed="false">Buttons</button>
+        <button class="p" type="button" aria-pressed="false">Radii</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="seg">
+        <span class="seg-thumb"></span>
+        <button class="s" type="button" aria-pressed="true">Rest</button>
+        <button class="s" type="button" aria-pressed="false">Tactile</button>
+        <button class="s" type="button" aria-pressed="false">Morphing</button>
+      </div>
+      <button class="exp-btn is-open" type="button" aria-label="Expand action pill">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3v10M3 8h10" stroke-linecap="round"/></svg>
+        <span>Save style</span>
+      </button>
+    </div>
+  </div>
+  <button class="pause" type="button">Pause</button>
+</template>
+<script>
+  taste.setup('pills', (root) => {
+    const pills = [...root.querySelectorAll('.p')], ind = root.querySelector('.ind')
+    const segs = [...root.querySelectorAll('.s')], thumb = root.querySelector('.seg-thumb')
+    const exp = root.querySelector('.exp-btn'), btn = root.querySelector('.pause')
+    const setPill = (i) => {
+      const el = pills[i]
+      ind.style.width = el.offsetWidth + 'px'
+      ind.style.transform = `translateX(${el.offsetLeft}px)`
+      pills.forEach((p, idx) => p.setAttribute('aria-pressed', idx === i ? 'true' : 'false'))
+    }
+    const setSeg = (i) => {
+      const el = segs[i]
+      thumb.style.width = el.offsetWidth + 'px'
+      thumb.style.transform = `translateX(${el.offsetLeft}px)`
+      segs.forEach((s, idx) => s.setAttribute('aria-pressed', idx === i ? 'true' : 'false'))
+    }
+    let pi = 0, si = 0, paused = false
+    requestAnimationFrame(() => { setPill(0); setSeg(0) })
+    pills.forEach((p, i) => p.addEventListener('click', () => { pi = i; setPill(i) }))
+    segs.forEach((s, i) => s.addEventListener('click', () => { si = i; setSeg(i) }))
+    exp.addEventListener('click', () => exp.classList.toggle('is-open'))
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { btn.hidden = true; return }
+    const id = setInterval(() => {
+      if (paused) return
+      pi = (pi + 1) % pills.length; setPill(pi)
+      si = (si + 1) % segs.length; setSeg(si)
+      exp.classList.toggle('is-open')
+    }, 1900)
+    btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause' })
+    return () => clearInterval(id)
+  })
+</script>
+
+<!-- 5. ICONS & MICRO-INTERACTIONS — oversized crafted glyphs, dual-tool icon swap, morphing copy -->
+<template id="icon-craft" data-name="Icons · oversized crafted glyphs, dual-tool swap and copy morph" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .in { padding: 44px 48px 52px; display: grid; gap: 32px; }
+    .eyebrow { font: 500 11px/1 var(--taste-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--taste-ink-soft); }
+    .row { display: flex; gap: 22px; align-items: center; }
+    .tool { position: relative; width: 76px; height: 76px; border-radius: 16px; border: 0; background: #fff; color: var(--taste-ink); box-shadow: 0 0 0 1px rgba(0,0,0,.08); display: grid; place-items: center; cursor: pointer; overflow: hidden; transition: box-shadow 260ms ease, color 220ms ease; }
+    .tool::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(48,116,254,.10), transparent 70%); opacity: 0; transition: opacity 280ms ease; }
+    .tool:hover { color: var(--taste-accent); box-shadow: 0 0 0 1px rgba(48,116,254,.4), 0 10px 24px -12px rgba(48,116,254,.3); }
+    .tool:hover::before { opacity: 1; }
+    .tool svg { position: relative; width: 36px; height: 36px; transition: transform 340ms var(--taste-spring), opacity 200ms ease; }
+    .tool .alt { position: absolute; opacity: 0; transform: scale(.7) rotate(-14deg); }
+    .tool:hover .base { opacity: 0; transform: scale(.8) rotate(12deg); }
+    .tool:hover .alt { opacity: 1; transform: none; }
+    .tool:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 3px; }
+    .cap { font: 500 11px/1 var(--taste-sans); color: var(--taste-ink-soft); }
+    .tools { display: flex; gap: 22px; }
+    .slot { display: grid; gap: 10px; justify-items: center; }
+    .copy-btn { display: inline-flex; align-items: center; gap: 9px; height: 34px; padding: 0 15px; border: 0; border-radius: 10px; background: #fff; color: var(--taste-ink); font: 500 13px/1 var(--taste-sans); cursor: pointer; box-shadow: 0 0 0 1px rgba(0,0,0,.09); transition: box-shadow 240ms ease, color 240ms ease; }
+    .copy-btn.is-done { color: var(--taste-accent); box-shadow: 0 0 0 1px rgba(48,116,254,.4), 0 0 0 4px rgba(48,116,254,.08); }
+    .copy-ic { position: relative; width: 18px; height: 18px; }
+    .copy-ic svg { position: absolute; inset: 0; transition: transform 300ms var(--taste-spring), opacity 180ms ease; }
+    .ic-check { opacity: 0; transform: scale(.5) rotate(-20deg); }
+    .copy-btn.is-done .ic-copy { opacity: 0; transform: scale(.5) rotate(20deg); }
+    .copy-btn.is-done .ic-check { opacity: 1; transform: none; }
+    .copy-btn:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .tool::before, .tool svg, .copy-btn, .copy-ic svg { transition: none; } }
+  </style>
+  <div class="in">
+    <div class="eyebrow">Crafted Icons · hover reveals the companion tool</div>
+    <div class="tools">
+      <div class="slot"><button class="tool" type="button" aria-label="Layers / expand">
+        <svg class="base" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 5L31 12.5 18 20 5 12.5 18 5z" stroke-linejoin="round"/><path d="M5 19l13 7.5L31 19" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 25l13 7.5L31 25" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/></svg>
+        <svg class="alt" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="10" height="10" rx="2.5"/><rect x="20" y="6" width="10" height="10" rx="2.5"/><rect x="6" y="20" width="10" height="10" rx="2.5"/><path d="M25 20v10M20 25h10" stroke-linecap="round"/></svg>
+      </button><span class="cap">Layers → Grid</span></div>
+      <div class="slot"><button class="tool" type="button" aria-label="Cursor / select">
+        <svg class="base" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l19 13-8.5 1.8L15.5 29 9 5z" stroke-linejoin="round"/></svg>
+        <svg class="alt" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="18" r="10"/><circle cx="18" cy="18" r="3.5"/><path d="M18 4v4M18 28v4M4 18h4M28 18h4" stroke-linecap="round"/></svg>
+      </button><span class="cap">Cursor → Target</span></div>
+      <div class="slot"><button class="tool" type="button" aria-label="Sliders / tune">
+        <svg class="base" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 11h24M6 18h24M6 25h24" stroke-linecap="round"/><circle cx="13" cy="11" r="3" fill="#fff"/><circle cx="23" cy="18" r="3" fill="#fff"/><circle cx="15" cy="25" r="3" fill="#fff"/></svg>
+        <svg class="alt" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 28V16M14 28V9M20 28V20M26 28V12" stroke-linecap="round"/><path d="M5 28h26" stroke-linecap="round" opacity=".45"/></svg>
+      </button><span class="cap">Sliders → Levels</span></div>
+      <div class="slot"><button class="tool" type="button" aria-label="Spark / motion">
+        <svg class="base" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 4l3.2 10.8L32 18l-10.8 3.2L18 32l-3.2-10.8L4 18l10.8-3.2L18 4z" stroke-linejoin="round"/></svg>
+        <svg class="alt" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 22c4.5-8 7.5-8 11 0s6.5 8 11 0" stroke-linecap="round"/><path d="M5 14c4.5-8 7.5-8 11 0s6.5 8 11 0" stroke-linecap="round" opacity=".4"/></svg>
+      </button><span class="cap">Spark → Wave</span></div>
+    </div>
+    <div class="row">
+      <button class="copy-btn" type="button">
+        <span class="copy-ic">
+          <svg class="ic-copy" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M12 6V4.8A1.8 1.8 0 0 0 10.2 3H4.8A1.8 1.8 0 0 0 3 4.8v5.4A1.8 1.8 0 0 0 4.8 12H6"/></svg>
+          <svg class="ic-check" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3.5 9.3l3.5 3.5 7.5-8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="copy-lbl">Copy sheet</span>
+      </button>
+      <span class="cap">Icon morph · spring rotation</span>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup('icon-craft', (root) => {
+    const copy = root.querySelector('.copy-btn'), lbl = root.querySelector('.copy-lbl')
+    copy.addEventListener('click', () => {
+      const on = copy.classList.toggle('is-done')
+      lbl.textContent = on ? 'Copied' : 'Copy sheet'
+      if (on) setTimeout(() => { copy.classList.remove('is-done'); lbl.textContent = 'Copy sheet' }, 1500)
+    })
+  })
+</script>
+
+<!-- 6. SHIMMER & MORPH TEXT — airy, no blue-tinted card fills -->
+<template id="shimmer" data-name="Shimmer · cobalt sweep, word morph and hairline skeleton" data-w="680">
+  <style>
+    :host { display: block; position: relative; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .in { padding: 46px 48px 56px; display: grid; gap: 34px; }
+    .eyebrow { font: 500 11px/1 var(--taste-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--taste-ink-soft); }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .card { padding: 24px 0 0; border-top: 1px solid rgba(0,0,0,.08); display: grid; gap: 12px; }
+    .lbl { font: 500 11px/1 var(--taste-sans); color: var(--taste-ink-soft); }
+    .big { font: 500 22px/28px var(--taste-sans); letter-spacing: -.02em; }
+    .shim-text { background-image: linear-gradient(105deg, #71717a 20%, #3074fe 48%, #9dc0ff 56%, #71717a 80%); background-size: 240% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sweep 3.4s linear infinite; }
+    @keyframes sweep { 0% { background-position: 130% 0; } 100% { background-position: -110% 0; } }
+    .morph-word { color: var(--taste-accent); display: inline-block; transition: opacity 180ms ease, transform 260ms var(--taste-morph); }
+    .morph-word.out { opacity: 0; transform: translateY(-6px); }
+    .border-pill { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px; border-radius: 9999px; background: #fff; font: 500 12.8px/1 var(--taste-sans); color: var(--taste-accent); cursor: pointer; box-shadow: 0 0 0 1px rgba(0,0,0,.09); }
+    .border-pill::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: conic-gradient(from var(--a), transparent 0deg, transparent 250deg, #3074fe 320deg, #77a5ff 345deg, transparent 360deg); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity 240ms ease; }
+    @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+    .border-pill:hover::before, .border-pill.is-active::before { opacity: 1; animation: orbit 1.8s linear infinite; }
+    @keyframes orbit { to { --a: 360deg; } }
+    .skel { display: grid; gap: 12px; }
+    .bar { height: 8px; border-radius: 9999px; background: #f4f4f5; position: relative; overflow: hidden; }
+    .bar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 20%, rgba(48,116,254,.16) 50%, transparent 80%); transform: translateX(-100%); animation: bar-shim 2.4s ease-in-out infinite; }
+    .bar:nth-child(2)::after { animation-delay: .3s; }
+    @keyframes bar-shim { to { transform: translateX(100%); } }
+    .border-pill:focus-visible, .pause:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 3px; }
+    .pause { position: absolute; right: 22px; bottom: 18px; font: 500 11.5px var(--taste-sans); background: #fff; border: 0; border-radius: 7px; padding: 5px 10px; color: var(--taste-ink-soft); cursor: pointer; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+    @media (prefers-reduced-motion: reduce) { .shim-text, .bar::after, .border-pill::before, .morph-word { animation: none; transition: none; } .shim-text { color: var(--taste-accent); } }
+  </style>
+  <div class="in">
+    <div class="eyebrow">Shimmer · restrained cobalt light</div>
+    <div class="cards">
+      <div class="card"><span class="lbl">Shimmering text</span><span class="big shim-text">Extracting cobalt motion</span></div>
+      <div class="card"><span class="lbl">Morphing word</span><span class="big">Feels <span class="morph-word">tactile</span></span></div>
+    </div>
+    <div class="row">
+      <button class="border-pill is-active" type="button"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>Shimmer border</button>
+      <div class="skel" style="flex:1;max-width:360px"><div class="bar" style="width:100%"></div><div class="bar" style="width:64%"></div></div>
+    </div>
+  </div>
+  <button class="pause" type="button">Pause</button>
+</template>
+<script>
+  taste.setup('shimmer', (root) => {
+    const word = root.querySelector('.morph-word'), pill = root.querySelector('.border-pill'), btn = root.querySelector('.pause')
+    const words = ['tactile', 'precise', 'quiet', 'alive'], actions = ['Shimmer border', 'Hover to orbit']
+    let wi = 0, ai = 0, paused = false
+    const swap = () => {
+      word.classList.add('out')
+      setTimeout(() => { wi = (wi + 1) % words.length; word.textContent = words[wi]; word.classList.remove('out') }, 180)
+    }
+    pill.addEventListener('click', () => { pill.classList.toggle('is-active'); ai = (ai + 1) % 2; pill.querySelector('svg').nextSibling.textContent = ' ' + actions[ai] })
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { btn.hidden = true; return }
+    const id = setInterval(() => { if (!paused) swap() }, 2200)
+    btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause' })
+    return () => clearInterval(id)
+  })
+</script>
+
+<!-- 7. APPLICATION — export dialog, white rows, crisp active ring, no blue tint -->
+<template id="application" data-name="Application · export dialog with white gliding tabs and check morph" data-w="520">
+  <style>
+    :host { display: block; background: var(--taste-ground); padding: 44px 36px; font-family: var(--taste-sans); color: var(--taste-ink); }
+    .dialog { background: #fff; border-radius: 16px; padding: 28px; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 14px 36px -14px rgba(0,0,0,.12); }
+    .head { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+    h3 { margin: 0; font: 500 17px/23px var(--taste-sans); letter-spacing: -.018em; }
+    .sub { margin: 6px 0 0; font: 400 13px/19px var(--taste-sans); color: var(--taste-ink-soft); }
+    .close { width: 30px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: var(--taste-ink-soft); cursor: pointer; display: grid; place-items: center; transition: background-color 180ms ease, color 180ms ease; }
+    .close:hover { background: #f7f7f8; color: var(--taste-ink); }
+    .close:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 1px; }
+
+    .seg { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin: 28px 0 22px; padding: 3px; border-radius: 10px; background: #f7f7f8; }
+    .seg-bg { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / 3); border-radius: 7px; background: #fff; box-shadow: 0 0 0 1px rgba(48,116,254,.34), 0 1px 3px rgba(0,0,0,.05); transition: transform 380ms var(--taste-spring); }
+    .seg button { position: relative; z-index: 1; height: 30px; border: 0; border-radius: 7px; background: transparent; color: var(--taste-ink-soft); font: 500 12.5px/1 var(--taste-sans); cursor: pointer; transition: color 180ms ease; }
+    .seg button:hover { color: var(--taste-ink); }
+    .seg button[aria-pressed="true"] { color: var(--taste-accent); }
+    .seg button:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 1px; }
+
+    .rows { display: grid; gap: 10px; }
+    .opt { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.07); cursor: pointer; border: 0; width: 100%; text-align: left; transition: box-shadow 220ms var(--taste-card), transform 220ms var(--taste-card); }
+    .opt:hover { box-shadow: 0 0 0 1px rgba(48,116,254,.3); }
+    .opt[data-on] { box-shadow: 0 0 0 1px var(--taste-accent); }
+    .opt:focus-visible { outline: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(48,116,254,.45); }
+    .opt-t { font: 500 13px/18px var(--taste-sans); color: var(--taste-ink); }
+    .opt-d { font: 400 11.5px/16px var(--taste-sans); color: var(--taste-ink-soft); margin-top: 3px; }
+    .check { width: 20px; height: 20px; flex: none; border-radius: 9999px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.16); display: grid; place-items: center; color: transparent; transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease, transform 280ms var(--taste-spring); }
+    .check svg { transition: stroke-dashoffset 280ms var(--taste-morph); stroke-dasharray: 16; stroke-dashoffset: 16; }
+    .opt[data-on] .check { background: var(--taste-accent); color: #fff; box-shadow: 0 0 0 1px rgba(26,75,194,.3); transform: scale(1.06); }
+    .opt[data-on] .check svg { stroke-dashoffset: 0; }
+
+    .foot { margin-top: 28px; display: flex; justify-content: flex-end; gap: 10px; }
+    .btn { position: relative; height: 32px; padding: 0 14px; border: 0; border-radius: 10px; font: 500 13px/1 var(--taste-sans); cursor: pointer; overflow: hidden; }
+    .btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); background-size: 240% 100%; background-position: 150% 0; transition: background-position 600ms var(--taste-ease); pointer-events: none; }
+    .btn:hover::after { background-position: -50% 0; }
+    .btn:focus-visible { outline: 0; box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(48,116,254,.45); }
+    .ghost { background: #fff; color: var(--taste-ink); box-shadow: 0 0 0 1px rgba(0,0,0,.09); }
+    .primary { background: var(--taste-accent); color: #fff; }
+    .primary:hover { background: #2468f5; }
+    @media (prefers-reduced-motion: reduce) { .seg-bg, .opt, .check, .check svg, .btn::after { transition: none; } }
+  </style>
+  <div class="dialog">
+    <div class="head">
+      <div><h3>Export control sheet</h3><p class="sub">Bundle tokens, bevel specs, and spring timings.</p></div>
+      <button class="close" type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="seg" role="group" aria-label="Format">
+      <span class="seg-bg" aria-hidden="true"></span>
+      <button type="button" aria-pressed="true">CSS Vars</button>
+      <button type="button" aria-pressed="false">Tailwind</button>
+      <button type="button" aria-pressed="false">JSON</button>
+    </div>
+    <div class="rows">
+      <button class="opt" type="button" data-on>
+        <div><div class="opt-t">Tactile button surfaces</div><div class="opt-d">Flat cobalt, hairline rings &amp; shimmer sweeps</div></div>
+        <span class="check"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2l2.2 2.2 4.8-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <button class="opt" type="button">
+        <div><div class="opt-t">Shimmer &amp; morph pack</div><div class="opt-d">Dual-tool icons, pill glide, orbit border</div></div>
+        <span class="check"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2l2.2 2.2 4.8-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+    </div>
+    <div class="foot">
+      <button class="btn ghost" type="button">Cancel</button>
+      <button class="btn primary copy-action" type="button">Copy sheet</button>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup('application', (root) => {
+    const segs = [...root.querySelectorAll('.seg button')], bg = root.querySelector('.seg-bg')
+    segs.forEach((s, i) => s.addEventListener('click', () => {
+      bg.style.transform = `translateX(${i * 100}%)`
+      segs.forEach(x => x.setAttribute('aria-pressed', x === s ? 'true' : 'false'))
+    }))
+    root.querySelectorAll('.opt').forEach(o => o.addEventListener('click', () => o.toggleAttribute('data-on')))
+    const copy = root.querySelector('.copy-action')
+    copy.addEventListener('click', () => {
+      copy.textContent = 'Copied!'
+      setTimeout(() => { copy.textContent = 'Copy sheet' }, 1400)
+    })
+  })
+</script>
+</body>
+</html>

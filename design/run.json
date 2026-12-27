@@ -1,0 +1,17 @@
+{
+  "brief": "This whole car mechanic website, completely according to the agent design skills we have. I want you to come up with generally great design. Use whatever you want, just get me a good landing and good design in your website with good colors, typography, visual hierarchy, and font spacing and all.",
+  "tier": "full",
+  "target": "index.html",
+  "steps": [
+    "brief",
+    "understand",
+    "plan",
+    "direction",
+    "design",
+    "build",
+    "check",
+    "critique"
+  ],
+  "index": 5,
+  "skipped": []
+}

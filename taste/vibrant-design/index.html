@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · vibrant.design</title>
+<style>
+  :root { --canvas: #f2f4f8; --canvas-ink: #6b7280; --canvas-ink-strong: #171717; --canvas-panel: rgba(255,255,255,.92); --canvas-line: rgba(0,0,0,.08); }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--canvas); }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: var(--canvas); }
+  #view { z-index: 1; }
+</style>
+</head>
+<body>
+<iframe id="view" title="Taste canvas"></iframe>
+<script>
+  const versions = [
+    { file: 'v1.html', note: 'extracted' },
+    { file: 'v2.html', note: 'fixed bevels & pill' },
+    { file: 'v3.html', note: 'rulers, svg, morphs' },
+    { file: 'v4.html', note: 'popover flip & polish' },
+    { file: 'v5.html', note: 'animate-ui × keyframery micro-interactions' },
+    { file: 'v6.html', note: 'refined taste · airy, crisp icons, true spring pills' },
+    { file: 'v7.html', note: 'elastic pills, island toast, progressive blur dock' },
+    { file: 'v8.html', note: 'rounded, off-white separation, zero blue shadows' },
+    { file: 'v9.html', note: 'auto: remove destructive red from menu' },
+    { file: 'v10.html', note: 'animate-ui menubar, select, sidebar, tabs' },
+    { file: 'v11.html', note: 'directional morph blur on menubar handover' },
+    { file: 'v12.html', note: 'progressive morph-blur on all transitions' },
+    { file: 'v13.html', note: 'staggered blur unlock on select open' },
+  ]
+  let view = document.getElementById('view')
+  const q = new URLSearchParams(location.search)
+  const last = versions.length
+  const asked = parseInt(q.get('v'), 10)
+  const solo = q.get('solo')
+  const src = (n) => versions[n - 1].file + (solo ? '?solo=' + encodeURIComponent(solo) : '') + '#' + new URLSearchParams({ v: n, last, note: versions[n - 1].note })
+  let pending = null
+  const from = (e, frame) => e.source === frame.contentWindow || e.data.at === frame.src
+  const show = (n) => {
+    pending?.remove()
+    const next = document.createElement('iframe')
+    next.title = 'Taste canvas'
+    next.src = src(n)
+    pending = next
+    let timer = 0
+    const swap = () => {
+      if (pending !== next) return
+      clearTimeout(timer)
+      pending = null
+      view.remove()
+      view = next
+      view.id = 'view'
+      view.focus()
+    }
+    addEventListener('message', function ready(e) {
+      if (e.data?.taste !== 'ready' || !from(e, next)) return
+      removeEventListener('message', ready)
+      swap()
+    })
+    next.addEventListener('load', () => (timer = setTimeout(swap, 1500)))
+    document.body.append(next)
+  }
+  view.src = src(asked >= 1 && asked <= last ? asked : last)
+  view.addEventListener('load', () => view.focus(), { once: true })
+  addEventListener('message', (e) => {
+    const n = e.data?.taste === 'go' && from(e, view) && e.data.v
+    if (!(n >= 1 && n <= last)) return
+    q.set('v', n)
+    history.replaceState(null, '', '?' + q)
+    show(n)
+  })
+</script>
+</body>
+</html>

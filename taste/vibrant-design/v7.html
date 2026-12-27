@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · vibrant.design — delightful white &amp; blue motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap">
+<style>
+  :root {
+    --canvas: #f2f4f8;
+    --canvas-ink: #6b7280;
+    --canvas-ink-strong: #171717;
+    --canvas-panel: rgba(255, 255, 255, .92);
+    --canvas-line: rgba(0, 0, 0, .08);
+  }
+
+  :root {
+    --taste-ground: #f7f7f8;
+    --taste-surface: #ffffff;
+    --taste-accent: #3074fe;
+    --taste-accent-lit: #4b88ff;
+    --taste-ink: #171717;
+    --taste-ink-soft: #71717a;
+    --taste-line: rgba(0, 0, 0, .08);
+    --taste-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --taste-ease: cubic-bezier(.215, .61, .355, 1);
+    --taste-morph: cubic-bezier(.32, .72, 0, 1);
+    --taste-spring: cubic-bezier(.22, 1.35, .36, 1);
+    --taste-card: cubic-bezier(.23, 1, .32, 1);
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+From:     v6
+Change:   delightful micro-interactive revamp — vibrant.design top bar only, stretching/merging liquid pills, dynamic island toast, magnetic hover, and bottom progressive blur scroll dock
+TASTE · vibrant.design (White & Blue Delight Grammar)
+Source:   https://vibrant.design/ (top bar layout) · refined with baseline-ui & fixing-motion-performance · updated 2026-12-26
+Feels:    playful yet architectural; pure white gallery chrome, one cobalt accent, elastic spring physics, and layered progressive blur on scroll
+Rules:    - Surfaces: #ffffff and #f7f7f8 only. No blue-washed divs, no tinted option rows, no shaded active tab fills.
+          - Ink #171717 / #71717a; single accent #3074fe (flat, no dark-blue bottom edge on buttons).
+          - Inter Variable: hero 500 24/29 (-0.02em), dialog 500 17/23, control 500 13.5/20, body 400 13/19, cap 500 10/15.
+          - Motion: compositor-first (transform, opacity) with elastic spring (.22,1.35,.36,1) and morph (.32,.72,0,1);
+            stretching droplet pills, magnetic pointer hover, dynamic island toast, and layered bottom progressive blur.
+          - Icons: oversized 24–44px crafted dual-tool SVGs that swap and bloom on hover; never generic tiny glyphs.
+Swaps:    Inter Variable (Google Fonts open-licensed match)
+Avoid:    blue-tinted backgrounds, dark-blue button bottoms, generic tiny glyphs, 2D press-down buttons, heavy shadows, weights > 600
+-->
+
+<!-- 1. PALETTE -->
+<template id="palette" data-name="Palette · white surfaces and cobalt" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .in { padding: 48px 48px 52px; display: grid; gap: 34px; }
+    .eyebrow { font: 500 11px/1 var(--taste-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--taste-ink-soft); }
+    h1 { margin: 12px 0 0; font: 500 28px/33px var(--taste-sans); letter-spacing: -.025em; text-wrap: balance; }
+    .lead { margin: 12px 0 0; max-width: 440px; font: 400 14px/21px var(--taste-sans); color: var(--taste-ink-soft); text-wrap: pretty; }
+    .swatches { display: flex; gap: 14px; }
+    .sw { flex: 1; display: grid; gap: 10px; }
+    .chip { height: 64px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.07); transition: transform 320ms var(--taste-spring), box-shadow 260ms ease; cursor: pointer; }
+    .sw:hover .chip { transform: translateY(-4px) scale(1.02); box-shadow: 0 10px 22px -10px rgba(48,116,254,.28), inset 0 0 0 1px rgba(48,116,254,.32); }
+    .hex { font: 500 11px/1 var(--taste-sans); color: var(--taste-ink); font-variant-numeric: tabular-nums; }
+    .role { font: 400 11px/15px var(--taste-sans); color: var(--taste-ink-soft); }
+    @media (prefers-reduced-motion: reduce) { .chip { transition: none; } }
+  </style>
+  <div class="in">
+    <div><div class="eyebrow">White &amp; Blue · Grammar</div><h1>Calm surfaces, electric delight.</h1><p class="lead">Pure white grounds, one cobalt accent, elastic motion with breathing room.</p></div>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#ffffff"></div><span class="hex">#FFFFFF</span><span class="role">Surface</span></div>
+      <div class="sw"><div class="chip" style="background:#f7f7f8"></div><span class="hex">#F7F7F8</span><span class="role">Ground · controls</span></div>
+      <div class="sw"><div class="chip" style="background:#71717a"></div><span class="hex">#71717A</span><span class="role">Secondary ink</span></div>
+      <div class="sw"><div class="chip" style="background:#171717"></div><span class="hex">#171717</span><span class="role">Primary ink</span></div>
+      <div class="sw"><div class="chip" style="background:#3074fe"></div><span class="hex">#3074FE</span><span class="role">Cobalt accent</span></div>
+    </div>
+  </div>
+</template>
+
+<!-- 2. FONTS -->
+<template id="fonts" data-name="Fonts · Inter Variable 400 to 600" data-w="540">
+  <style>
+    :host { display: block; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .in { padding: 48px 48px 52px; display: grid; gap: 28px; }
+    .eyebrow { font: 500 11px/1 var(--taste-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--taste-ink-soft); }
+    .card { padding: 28px; border-radius: 14px; box-shadow: 0 0 0 1px rgba(0,0,0,.07); display: grid; gap: 18px; }
+    .name { font: 500 22px/26px var(--taste-sans); letter-spacing: -.02em; }
+    .weights { display: flex; gap: 24px; font: 400 13px/18px var(--taste-sans); color: var(--taste-ink-soft); }
+    .w5 { font-weight: 500; color: var(--taste-ink); }
+    .w6 { font-weight: 600; color: var(--taste-ink); }
+    .uses { font: 400 12px/18px var(--taste-sans); color: var(--taste-ink-soft); }
+  </style>
+  <div class="in">
+    <div class="eyebrow">Typography</div>
+    <div class="card">
+      <div class="name">Inter Variable</div>
+      <div class="weights"><span>400 Regular</span><span class="w5">500 Medium</span><span class="w6">600 Semibold</span></div>
+      <div class="uses">Headings 500 · UI labels and buttons 500 · body 400 · brand mark 600. Optical size 14–32, tabular numerals on all metrics.</div>
+    </div>
+  </div>
+</template>
+
+<!-- 3. TYPE SCALE -->
+<template id="type-scale" data-name="Type scale · compact UI hierarchy" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .in { padding: 44px 48px 52px; display: grid; gap: 22px; }
+    .eyebrow { font: 500 11px/1 var(--taste-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--taste-ink-soft); }
+    .row { display: grid; grid-template-columns: 180px 1fr; gap: 20px; align-items: baseline; padding: 14px 0; border-top: 1px solid rgba(0,0,0,.06); }
+    .meta { font: 400 11.5px/16px var(--taste-sans); color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; }
+    .h1 { font: 500 24px/29px var(--taste-sans); letter-spacing: -.02em; }
+    .h2 { font: 500 17px/23px var(--taste-sans); letter-spacing: -.018em; }
+    .ui { font: 500 13.5px/20px var(--taste-sans); }
+    .body { font: 400 13px/19px var(--taste-sans); color: var(--taste-ink-soft); }
+    .cap { font: 500 10px/15px var(--taste-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--taste-ink-soft); }
+  </style>
+  <div class="in">
+    <div class="eyebrow">Type Scale · role · weight · size/line · tracking</div>
+    <div class="row"><span class="meta">Heading · 500 · 24/29 · −0.02em</span><span class="h1">Pure white &amp; blue</span></div>
+    <div class="row"><span class="meta">Dialog · 500 · 17/23 · −0.018em</span><span class="h2">Export control sheet</span></div>
+    <div class="row"><span class="meta">Control · 500 · 13.5/20 · 0</span><span class="ui">Save style · Copy sheet</span></div>
+    <div class="row"><span class="meta">Body · 400 · 13/19 · 0</span><span class="body">Stretching droplet pills, magnetic hover, progressive blur.</span></div>
+    <div class="row"><span class="meta">Caption · 500 · 10/15 · +0.08em</span><span class="cap">Motion System</span></div>
+  </div>
+</template>
+
+<!-- 4. SIGNATURE — vibrant.design top bar layout + stretching pill rail + magnetic hero cards -->
+<template id="signature" data-name="Signature · vibrant top bar with elastic pill and magnetic cards" data-w="960">
+  <style>
+    :host { display: block; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); overflow: hidden; }
+    * { box-sizing: border-box; }
+    .topbar { height: 58px; padding: 0 28px; display: flex; align-items: center; gap: 28px; border-bottom: 1px solid rgba(0,0,0,.055); }
+    .mark { display: inline-flex; align-items: center; gap: 10px; font: 600 16px/1 var(--taste-sans); letter-spacing: -.02em; flex: none; cursor: pointer; }
+    .dot-mark { width: 22px; height: 22px; border-radius: 7px; background: var(--taste-accent); display: grid; place-items: center; color: #fff; transition: transform 340ms var(--taste-spring); }
+    .mark:hover .dot-mark { transform: rotate(90deg) scale(1.06); }
+    .nav { display: flex; gap: 22px; font: 500 13px/19.5px var(--taste-sans); color: var(--taste-ink-soft); }
+    .nav span { cursor: pointer; transition: color 160ms ease; white-space: nowrap; position: relative; }
+    .nav span::after { content: ""; position: absolute; left: 0; right: 0; bottom: -19px; height: 1.5px; background: var(--taste-accent); transform: scaleX(0); transform-origin: left; transition: transform 280ms var(--taste-morph); }
+    .nav span:hover { color: var(--taste-ink); }
+    .nav span:hover::after { transform: scaleX(1); }
+    .spacer { flex: 1; }
+    .right { display: flex; align-items: center; gap: 10px; flex: none; }
+    .search { display: inline-flex; align-items: center; gap: 9px; width: 184px; height: 32px; padding: 0 6px 0 11px; border: 0; border-radius: 10px; background: #f7f7f8; color: var(--taste-ink-soft); font: 400 13px/19.5px var(--taste-sans); cursor: pointer; transition: box-shadow 220ms ease, color 160ms ease; }
+    .search:hover { box-shadow: 0 0 0 1px rgba(48,116,254,.3); color: var(--taste-ink); }
+    .kbd { height: 16px; padding: 0 5px; display: inline-flex; align-items: center; border-radius: 5px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08); font: 500 10px/15px var(--taste-sans); color: var(--taste-ink-soft); }
+
+    .t-btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 32px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; font: 500 13.5px/20px var(--taste-sans); white-space: nowrap; cursor: pointer; overflow: hidden; transition: transform 260ms var(--taste-spring); }
+    .t-btn::before { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; background: var(--bg); box-shadow: var(--ring); }
+    .t-btn::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: linear-gradient(105deg, transparent 25%, rgba(255,255,255,.38) 50%, transparent 75%); background-size: 240% 100%; background-position: 140% 0; transition: background-position 600ms var(--taste-ease); pointer-events: none; }
+    .t-btn:hover::after { background-position: -40% 0; }
+    .t-btn svg { transition: transform 280ms var(--taste-spring); }
+    .t-btn:hover svg { transform: translate(2px, -1px); }
+    .t-primary { color: #fff; --bg: var(--taste-accent); --ring: 0 1px 2px rgba(48,116,254,.2); }
+    .t-primary:hover { --bg: #2468f5; --ring: 0 6px 18px -6px rgba(48,116,254,.5); }
+    .t-outline { color: var(--taste-ink); --bg: #fff; --ring: 0 0 0 1px rgba(0,0,0,.09); }
+    .t-outline:hover { --ring: 0 0 0 1px rgba(48,116,254,.35); color: var(--taste-accent); }
+    .t-btn:focus-visible, .search:focus-visible, .pill:focus-visible, .slot:focus-visible { outline: 0; box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(48,116,254,.45); }
+
+    .rail { height: 64px; padding: 0 28px; display: flex; align-items: center; gap: 16px; border-bottom: 1px solid rgba(0,0,0,.045); }
+    .pills { position: relative; display: flex; gap: 4px; align-items: center; }
+    .pill-ind { position: absolute; top: 0; left: 0; height: 32px; border-radius: 9999px; background: #fff; box-shadow: 0 0 0 1px rgba(48,116,254,.48), 0 4px 12px -4px rgba(48,116,254,.22); transform-origin: center; transition: transform 420ms var(--taste-spring), width 320ms var(--taste-morph); pointer-events: none; z-index: 0; }
+    .pill { position: relative; z-index: 1; height: 32px; padding: 0 14px; border: 0; border-radius: 9999px; background: transparent; color: var(--taste-ink-soft); font: 500 13px/32px var(--taste-sans); cursor: pointer; transition: color 200ms ease; }
+    .pill:hover { color: var(--taste-ink); }
+    .pill[aria-pressed="true"] { color: var(--taste-accent); }
+    .badge { font: 500 11px/1 var(--taste-sans); color: var(--taste-ink-soft); display: inline-flex; align-items: center; gap: 6px; }
+    .pulse { width: 7px; height: 7px; border-radius: 9999px; background: var(--taste-accent); animation: ping 2.2s var(--taste-ease) infinite; }
+    @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(48,116,254,.45); } 70% { box-shadow: 0 0 0 7px rgba(48,116,254,0); } 100% { box-shadow: 0 0 0 0 rgba(48,116,254,0); } }
+
+    .body { padding: 48px 28px 56px; display: grid; grid-template-columns: 310px 1fr; gap: 48px; align-items: start; }
+    .intro .eyebrow { font: 500 11px/1 var(--taste-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--taste-accent); }
+    .intro h2 { margin: 14px 0 0; font: 500 24px/29px var(--taste-sans); letter-spacing: -.02em; text-wrap: balance; }
+    .intro p { margin: 14px 0 26px; font: 400 14px/21px var(--taste-sans); color: var(--taste-ink-soft); text-wrap: pretty; }
+    .cta-row { display: flex; gap: 10px; }
+
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .slot { position: relative; height: 184px; border-radius: 14px; background: #fff; border: 0; padding: 18px; display: grid; align-content: space-between; justify-items: start; text-align: left; cursor: pointer; box-shadow: 0 0 0 1px rgba(0,0,0,.065); transition: box-shadow 260ms var(--taste-card), transform 260ms var(--taste-spring); overflow: hidden; }
+    .slot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(48,116,254,.08), transparent 65%); opacity: 0; transition: opacity 260ms ease; pointer-events: none; }
+    .slot:hover::after { opacity: 1; }
+    .slot:hover { box-shadow: 0 0 0 1px rgba(48,116,254,.38), 0 14px 28px -14px rgba(48,116,254,.28); }
+    .slot[data-selected] { box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--taste-accent); }
+    .slot-ic { width: 46px; height: 46px; border-radius: 12px; background: #f7f7f8; display: grid; place-items: center; color: var(--taste-ink); transition: background-color 220ms ease, color 220ms ease, transform 340ms var(--taste-spring), box-shadow 220ms ease; }
+    .slot:hover .slot-ic, .slot[data-selected] .slot-ic { background: #fff; color: var(--taste-accent); box-shadow: 0 0 0 1px rgba(48,116,254,.28); transform: scale(1.08) rotate(-4deg); }
+    .slot-t { display: block; font: 500 13.5px/18px var(--taste-sans); }
+    .slot-s { display: block; font: 400 11.5px/16px var(--taste-sans); color: var(--taste-ink-soft); margin-top: 3px; }
+    @media (prefers-reduced-motion: reduce) { .pill-ind, .t-btn, .t-btn::after, .slot, .slot-ic, .dot-mark, .nav span::after, .pulse { transition: none; animation: none; } }
+  </style>
+  <div class="shell">
+    <div class="topbar">
+      <div class="mark"><span class="dot-mark"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10" stroke-linecap="round"/></svg></span>Cobalt</div>
+      <div class="nav"><span>Systems</span><span>Controls</span><span>Motion</span><span>Tokens</span></div>
+      <div class="spacer"></div>
+      <div class="right">
+        <button class="search" type="button" aria-label="Search designs">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L13.5 13.5" stroke-linecap="round"/></svg>
+          <span style="flex:1;text-align:left">Search designs</span><kbd class="kbd">⌘K</kbd>
+        </button>
+        <button class="t-btn t-primary" type="button">Explore<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11L11 5M6 5h5v5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <div class="rail">
+      <div class="pills">
+        <span class="pill-ind" aria-hidden="true"></span>
+        <button class="pill" type="button" aria-pressed="true">Overview</button>
+        <button class="pill" type="button" aria-pressed="false">Liquid Pills</button>
+        <button class="pill" type="button" aria-pressed="false">Blur Dock</button>
+        <button class="pill" type="button" aria-pressed="false">Icons</button>
+        <button class="pill" type="button" aria-pressed="false">Dialog</button>
+      </div>
+      <div class="spacer"></div>
+      <span class="badge"><span class="pulse" aria-hidden="true"></span>Live motion</span>
+    </div>
+    <div class="body">
+      <div class="intro">
+        <div class="eyebrow">Delightful System</div>
+        <h2>White chrome, elastic soul</h2>
+        <p>Move your cursor across the cards and click any pill — every indicator stretches, settles, and reacts.</p>
+        <div class="cta-row">
+          <button class="t-btn t-outline" type="button">Preview</button>
+          <button class="t-btn t-primary" type="button">Open Tokens</button>
+        </div>
+      </div>
+      <div class="slots">
+        <button class="slot" type="button" data-selected>
+          <span class="slot-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 12c3.5-6 5.5-6 8 0s4.5 6 8 0" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></span>
+          <span><span class="slot-t">Elastic</span><span class="slot-s">Stretching droplet glide</span></span>
+        </button>
+        <button class="slot" type="button">
+          <span class="slot-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M3 14h18" stroke-linecap="round" stroke-dasharray="2 2.5"/></svg></span>
+          <span><span class="slot-t">Blur Dock</span><span class="slot-s">Layered scroll depth</span></span>
+        </button>
+        <button class="slot" type="button">
+          <span class="slot-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke-linecap="round"/></svg></span>
+          <span><span class="slot-t">Magnetic</span><span class="slot-s">Pointer-tracked light</span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup('signature', (root) => {
+    const pills = [...root.querySelectorAll('.pill')], ind = root.querySelector('.pill-ind')
+    const slots = [...root.querySelectorAll('.slot')]
+    const move = (btn, stretch = false) => {
+      if (stretch) {
+        ind.style.transform = `translateX(${btn.offsetLeft}px) scaleX(1.12) scaleY(0.92)`
+        setTimeout(() => { ind.style.transform = `translateX(${btn.offsetLeft}px) scaleX(1) scaleY(1)` }, 140)
+      } else {
+        ind.style.transform = `translateX(${btn.offsetLeft}px)`
+      }
+      ind.style.width = btn.offsetWidth + 'px'
+      pills.forEach(p => p.setAttribute('aria-pressed', p === btn ? 'true' : 'false'))
+    }
+    const raf = requestAnimationFrame(() => move(pills[0]))
+    pills.forEach(p => p.addEventListener('click', () => move(p, true)))
+    slots.forEach(s => {
+      s.addEventListener('click', () => {
+        slots.forEach(x => x.removeAttribute('data-selected'))
+        s.setAttribute('data-selected', '')
+      })
+      s.addEventListener('pointermove', (e) => {
+        const r = s.getBoundingClientRect()
+        const x = e.clientX - r.left, y = e.clientY - r.top
+        s.style.setProperty('--mx', x + 'px')
+        s.style.setProperty('--my', y + 'px')
+        const dx = (x / r.width - 0.5) * 6, dy = (y / r.height - 0.5) * 6
+        s.style.transform = `translate(${dx}px, ${dy}px)`
+      })
+      s.addEventListener('pointerleave', () => { s.style.transform = '' })
+    })
+    return () => cancelAnimationFrame(raf)
+  })
+</script>
+
+<!-- 5. LIQUID PILLS & DYNAMIC ISLAND — stretching droplet morph + expanding action + morphing toast -->
+<template id="liquid-pills" data-name="Liquid pills · stretching droplet, merging action and island toast" data-w="680">
+  <style>
+    :host { display: block; position: relative; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .in { padding: 46px 48px 56px; display: grid; gap: 36px; }
+    .eyebrow { font: 500 11px/1 var(--taste-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--taste-ink-soft); }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+
+    /* Elastic stretching pill bar */
+    .rail { position: relative; display: inline-flex; padding: 4px; border-radius: 9999px; background: #f7f7f8; box-shadow: inset 0 0 0 1px rgba(0,0,0,.055); }
+    .droplet { position: absolute; top: 4px; left: 0; height: 32px; border-radius: 9999px; background: #fff; box-shadow: 0 0 0 1px rgba(48,116,254,.45), 0 4px 14px -4px rgba(48,116,254,.25); transition: transform 420ms var(--taste-spring), width 360ms var(--taste-morph); pointer-events: none; }
+    .p { position: relative; z-index: 1; height: 32px; padding: 0 16px; border: 0; border-radius: 9999px; background: transparent; color: var(--taste-ink-soft); font: 500 13px/32px var(--taste-sans); cursor: pointer; transition: color 180ms ease; }
+    .p:hover { color: var(--taste-ink); }
+    .p[aria-pressed="true"] { color: var(--taste-accent); }
+    .p:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 2px; }
+
+    /* Dynamic island morphing toast */
+    .island-wrap { display: flex; align-items: center; gap: 16px; }
+    .island { display: inline-flex; align-items: center; gap: 10px; height: 36px; width: 36px; padding: 0 10px; border-radius: 9999px; background: #171717; color: #fff; font: 500 12.5px/1 var(--taste-sans); white-space: nowrap; overflow: hidden; cursor: pointer; border: 0; transition: width 420ms var(--taste-spring), padding 420ms var(--taste-spring), background-color 240ms ease; box-shadow: 0 8px 20px -10px rgba(0,0,0,.35); }
+    .island.open { width: 204px; padding: 0 14px 0 10px; background: var(--taste-accent); box-shadow: 0 10px 24px -10px rgba(48,116,254,.55); }
+    .island-dot { width: 16px; height: 16px; flex: none; border-radius: 9999px; background: #fff; color: var(--taste-accent); display: grid; place-items: center; transition: transform 360ms var(--taste-spring); }
+    .island.open .island-dot { transform: rotate(360deg); }
+    .island-txt { opacity: 0; transform: translateX(-8px); transition: opacity 200ms ease, transform 300ms var(--taste-morph); }
+    .island.open .island-txt { opacity: 1; transform: none; transition-delay: 80ms; }
+    .island:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 3px; }
+
+    /* Merging duo pills */
+    .duo { display: inline-flex; align-items: center; gap: 8px; }
+    .duo-btn { height: 34px; padding: 0 16px; border: 0; border-radius: 9999px; font: 500 13px/1 var(--taste-sans); cursor: pointer; transition: transform 340ms var(--taste-spring), border-radius 340ms var(--taste-morph), box-shadow 220ms ease; }
+    .duo-a { background: var(--taste-accent); color: #fff; }
+    .duo-b { background: #fff; color: var(--taste-ink); box-shadow: 0 0 0 1px rgba(0,0,0,.1); }
+    .duo:hover .duo-a { transform: translateX(6px); border-radius: 9999px 8px 8px 9999px; }
+    .duo:hover .duo-b { transform: translateX(-6px); border-radius: 8px 9999px 9999px 8px; box-shadow: 0 0 0 1px rgba(48,116,254,.4); color: var(--taste-accent); }
+    .cap { font: 400 12px/16px var(--taste-sans); color: var(--taste-ink-soft); }
+
+    .pause { position: absolute; right: 22px; bottom: 18px; font: 500 11.5px var(--taste-sans); background: #fff; border: 0; border-radius: 7px; padding: 5px 10px; color: var(--taste-ink-soft); cursor: pointer; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+    @media (prefers-reduced-motion: reduce) { .droplet, .island, .island-dot, .island-txt, .duo-btn { transition: none; } }
+  </style>
+  <div class="in">
+    <div class="eyebrow">Elastic &amp; Merging Motion · stretch, morph, snap</div>
+    <div class="row">
+      <div class="rail">
+        <span class="droplet" aria-hidden="true"></span>
+        <button class="p" type="button" aria-pressed="true">Spring</button>
+        <button class="p" type="button" aria-pressed="false">Stretch &amp; Settle</button>
+        <button class="p" type="button" aria-pressed="false">Blur</button>
+        <button class="p" type="button" aria-pressed="false">Snap</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="island-wrap">
+        <button class="island open" type="button" aria-label="Toggle notification island">
+          <span class="island-dot"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2.5 6.2l2.2 2.2 4.8-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="island-txt">Saved to design sheet</span>
+        </button>
+        <span class="cap">Click island to collapse / morph</span>
+      </div>
+      <div class="duo">
+        <button class="duo-btn duo-a" type="button">Merge</button>
+        <button class="duo-btn duo-b" type="button">Action</button>
+      </div>
+    </div>
+  </div>
+  <button class="pause" type="button">Pause</button>
+</template>
+<script>
+  taste.setup('liquid-pills', (root) => {
+    const pills = [...root.querySelectorAll('.p')], drop = root.querySelector('.droplet')
+    const island = root.querySelector('.island'), btn = root.querySelector('.pause')
+    let cur = 0, paused = false
+    const move = (i, stretch = false) => {
+      const el = pills[i]
+      if (stretch) {
+        const from = pills[cur]
+        const minX = Math.min(from.offsetLeft, el.offsetLeft)
+        const maxX = Math.max(from.offsetLeft + from.offsetWidth, el.offsetLeft + el.offsetWidth)
+        drop.style.width = (maxX - minX) + 'px'
+        drop.style.transform = `translateX(${minX}px) scaleY(0.9)`
+        setTimeout(() => {
+          drop.style.width = el.offsetWidth + 'px'
+          drop.style.transform = `translateX(${el.offsetLeft}px) scaleY(1)`
+        }, 120)
+      } else {
+        drop.style.width = el.offsetWidth + 'px'
+        drop.style.transform = `translateX(${el.offsetLeft}px)`
+      }
+      cur = i
+      pills.forEach((p, idx) => p.setAttribute('aria-pressed', idx === i ? 'true' : 'false'))
+    }
+    requestAnimationFrame(() => move(0))
+    pills.forEach((p, i) => p.addEventListener('click', () => move(i, true)))
+    island.addEventListener('click', () => island.classList.toggle('open'))
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { btn.hidden = true; return }
+    const id = setInterval(() => {
+      if (paused) return
+      move((cur + 1) % pills.length, true)
+      island.classList.toggle('open')
+    }, 2200)
+    btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause' })
+    return () => clearInterval(id)
+  })
+</script>
+
+<!-- 6. PROGRESSIVE BLUR SCROLL DOCK — layered bottom blur gradient on real scroll -->
+<template id="progressive-blur" data-name="Progressive blur · scrollable feed with layered bottom dock" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .in { padding: 40px 44px 44px; display: grid; gap: 20px; }
+    .head { display: flex; align-items: baseline; justify-content: space-between; }
+    .eyebrow { font: 500 11px/1 var(--taste-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--taste-ink-soft); }
+    .hint { font: 400 12px/1 var(--taste-sans); color: var(--taste-accent); }
+
+    .viewport { position: relative; height: 340px; border-radius: 18px; background: var(--taste-ground); box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); overflow: hidden; }
+    .scroll { height: 100%; overflow-y: auto; padding: 20px 20px 96px; display: grid; gap: 12px; scroll-behavior: smooth; scrollbar-width: none; }
+    .scroll::-webkit-scrollbar { display: none; }
+
+    .item { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.055); transition: transform 260ms var(--taste-spring), box-shadow 220ms ease; cursor: pointer; }
+    .item:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(48,116,254,.32), 0 10px 22px -12px rgba(48,116,254,.2); }
+    .ic { width: 40px; height: 40px; flex: none; border-radius: 11px; background: #f7f7f8; color: var(--taste-accent); display: grid; place-items: center; }
+    .t { font: 500 13.5px/18px var(--taste-sans); color: var(--taste-ink); }
+    .d { font: 400 12px/17px var(--taste-sans); color: var(--taste-ink-soft); margin-top: 2px; }
+    .tag { margin-left: auto; font: 500 11px/1 var(--taste-sans); color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; padding: 6px 9px; border-radius: 9999px; background: #f7f7f8; }
+
+    /* Layered progressive blur at the bottom edge */
+    .pblur { position: absolute; left: 0; right: 0; bottom: 0; height: 116px; pointer-events: none; z-index: 2; }
+    .pblur > div { position: absolute; inset: 0; }
+    .b1 { backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); mask-image: linear-gradient(to bottom, transparent 0%, black 28%, black 100%); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 28%, black 100%); }
+    .b2 { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); mask-image: linear-gradient(to bottom, transparent 22%, black 56%, black 100%); -webkit-mask-image: linear-gradient(to bottom, transparent 22%, black 56%, black 100%); }
+    .b3 { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); mask-image: linear-gradient(to bottom, transparent 48%, black 88%, black 100%); -webkit-mask-image: linear-gradient(to bottom, transparent 48%, black 88%, black 100%); background: linear-gradient(to bottom, rgba(247,247,248,0) 0%, rgba(247,247,248,.68) 100%); }
+
+    /* Floating frosted dock over progressive blur */
+    .dock { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 3; display: inline-flex; align-items: center; gap: 6px; padding: 5px; border-radius: 9999px; background: rgba(255,255,255,.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 0 0 1px rgba(0,0,0,.07), 0 10px 28px -10px rgba(0,0,0,.18); }
+    .dock button { height: 32px; padding: 0 14px; border: 0; border-radius: 9999px; background: transparent; color: var(--taste-ink-soft); font: 500 12.5px/1 var(--taste-sans); cursor: pointer; transition: color 180ms ease, background-color 180ms ease, transform 280ms var(--taste-spring); }
+    .dock button:hover { color: var(--taste-ink); transform: translateY(-1px); }
+    .dock button[aria-pressed="true"] { background: var(--taste-accent); color: #fff; box-shadow: 0 4px 12px -4px rgba(48,116,254,.55); }
+    .dock button:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { .item, .dock button { transition: none; } }
+  </style>
+  <div class="in">
+    <div class="head"><div class="eyebrow">Progressive Blur · scroll beneath the dock</div><span class="hint">Scroll inside ↓</span></div>
+    <div class="viewport">
+      <div class="scroll">
+        <div class="item"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18" stroke-linecap="round"/></svg></span><div><div class="t">Spring curve preset</div><div class="d">Elastic settle with zero wobble</div></div><span class="tag">380ms</span></div>
+        <div class="item"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12c3.5-5 5.5-5 8 0s4.5 5 8 0" stroke-linecap="round"/></svg></span><div><div class="t">Droplet pill glide</div><div class="d">Stretches mid-flight to connect states</div></div><span class="tag">420ms</span></div>
+        <div class="item"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/></svg></span><div><div class="t">Dynamic island toast</div><div class="d">Expands from a dot with check morph</div></div><span class="tag">420ms</span></div>
+        <div class="item"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 17l5-5 4 4 5-7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><div class="t">Magnetic card field</div><div class="d">Subtle pointer-tracked light and drift</div></div><span class="tag">260ms</span></div>
+        <div class="item"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2" stroke-linecap="round"/></svg></span><div><div class="t">Layered bottom blur</div><div class="d">Three masked blur planes from 2 → 14px</div></div><span class="tag">Scroll</span></div>
+        <div class="item"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h13" stroke-linecap="round"/></svg></span><div><div class="t">Hairline dialog rings</div><div class="d">Pure white rows with crisp cobalt selection</div></div><span class="tag">1px</span></div>
+      </div>
+      <div class="pblur" aria-hidden="true"><div class="b1"></div><div class="b2"></div><div class="b3"></div></div>
+      <div class="dock" role="group" aria-label="Scroll filter">
+        <button type="button" aria-pressed="true">All</button>
+        <button type="button" aria-pressed="false">Motion</button>
+        <button type="button" aria-pressed="false">Blur</button>
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup('progressive-blur', (root) => {
+    const btns = [...root.querySelectorAll('.dock button')]
+    const scroller = root.querySelector('.scroll')
+    btns.forEach((b, i) => b.addEventListener('click', () => {
+      btns.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'))
+      scroller.scrollTo({ top: i * 110, behavior: 'smooth' })
+    }))
+  })
+</script>
+
+<!-- 7. ICON CRAFT — oversized dual-tool icons + spring copy morph -->
+<template id="icon-craft" data-name="Icons · oversized dual-tool swap and spring copy morph" data-w="680">
+  <style>
+    :host { display: block; background: var(--taste-surface); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .in { padding: 44px 48px 52px; display: grid; gap: 32px; }
+    .eyebrow { font: 500 11px/1 var(--taste-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--taste-ink-soft); }
+    .tools { display: flex; gap: 22px; flex-wrap: wrap; }
+    .slot { display: grid; gap: 10px; justify-items: center; }
+    .tool { position: relative; width: 78px; height: 78px; border-radius: 18px; border: 0; background: #fff; color: var(--taste-ink); box-shadow: 0 0 0 1px rgba(0,0,0,.08); display: grid; place-items: center; cursor: pointer; overflow: hidden; transition: box-shadow 260ms ease, color 220ms ease, transform 320ms var(--taste-spring); }
+    .tool::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(48,116,254,.12), transparent 70%); opacity: 0; transition: opacity 280ms ease; }
+    .tool:hover { color: var(--taste-accent); transform: translateY(-3px) scale(1.04); box-shadow: 0 0 0 1px rgba(48,116,254,.4), 0 14px 26px -12px rgba(48,116,254,.32); }
+    .tool:hover::before { opacity: 1; }
+    .tool svg { position: relative; width: 36px; height: 36px; transition: transform 360ms var(--taste-spring), opacity 200ms ease; }
+    .tool .alt { position: absolute; opacity: 0; transform: scale(.65) rotate(-16deg); }
+    .tool:hover .base { opacity: 0; transform: scale(.8) rotate(14deg); }
+    .tool:hover .alt { opacity: 1; transform: none; }
+    .tool:focus-visible, .copy-btn:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 3px; }
+    .cap { font: 500 11px/1 var(--taste-sans); color: var(--taste-ink-soft); }
+    .row { display: flex; gap: 16px; align-items: center; }
+    .copy-btn { display: inline-flex; align-items: center; gap: 9px; height: 34px; padding: 0 15px; border: 0; border-radius: 10px; background: #fff; color: var(--taste-ink); font: 500 13px/1 var(--taste-sans); cursor: pointer; box-shadow: 0 0 0 1px rgba(0,0,0,.09); transition: box-shadow 240ms ease, color 240ms ease; }
+    .copy-btn.is-done { color: var(--taste-accent); box-shadow: 0 0 0 1px rgba(48,116,254,.4), 0 0 0 4px rgba(48,116,254,.08); }
+    .copy-ic { position: relative; width: 18px; height: 18px; }
+    .copy-ic svg { position: absolute; inset: 0; transition: transform 300ms var(--taste-spring), opacity 180ms ease; }
+    .ic-check { opacity: 0; transform: scale(.5) rotate(-20deg); }
+    .copy-btn.is-done .ic-copy { opacity: 0; transform: scale(.5) rotate(20deg); }
+    .copy-btn.is-done .ic-check { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .tool, .tool::before, .tool svg, .copy-btn, .copy-ic svg { transition: none; } }
+  </style>
+  <div class="in">
+    <div class="eyebrow">Crafted Dual-Tool Icons · hover reveals companion</div>
+    <div class="tools">
+      <div class="slot"><button class="tool" type="button" aria-label="Layers to Grid">
+        <svg class="base" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 5L31 12.5 18 20 5 12.5 18 5z" stroke-linejoin="round"/><path d="M5 19l13 7.5L31 19" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 25l13 7.5L31 25" stroke-linecap="round" stroke-linejoin="round" opacity=".45"/></svg>
+        <svg class="alt" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="10" height="10" rx="2.5"/><rect x="20" y="6" width="10" height="10" rx="2.5"/><rect x="6" y="20" width="10" height="10" rx="2.5"/><path d="M25 20v10M20 25h10" stroke-linecap="round"/></svg>
+      </button><span class="cap">Layers → Grid</span></div>
+      <div class="slot"><button class="tool" type="button" aria-label="Cursor to Target">
+        <svg class="base" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l19 13-8.5 1.8L15.5 29 9 5z" stroke-linejoin="round"/></svg>
+        <svg class="alt" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="18" r="10"/><circle cx="18" cy="18" r="3.5"/><path d="M18 4v4M18 28v4M4 18h4M28 18h4" stroke-linecap="round"/></svg>
+      </button><span class="cap">Cursor → Target</span></div>
+      <div class="slot"><button class="tool" type="button" aria-label="Sliders to Levels">
+        <svg class="base" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 11h24M6 18h24M6 25h24" stroke-linecap="round"/><circle cx="13" cy="11" r="3" fill="#fff"/><circle cx="23" cy="18" r="3" fill="#fff"/><circle cx="15" cy="25" r="3" fill="#fff"/></svg>
+        <svg class="alt" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 28V16M14 28V9M20 28V20M26 28V12" stroke-linecap="round"/><path d="M5 28h26" stroke-linecap="round" opacity=".45"/></svg>
+      </button><span class="cap">Sliders → Levels</span></div>
+      <div class="slot"><button class="tool" type="button" aria-label="Spark to Wave">
+        <svg class="base" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 4l3.2 10.8L32 18l-10.8 3.2L18 32l-3.2-10.8L4 18l10.8-3.2L18 4z" stroke-linejoin="round"/></svg>
+        <svg class="alt" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 22c4.5-8 7.5-8 11 0s6.5 8 11 0" stroke-linecap="round"/><path d="M5 14c4.5-8 7.5-8 11 0s6.5 8 11 0" stroke-linecap="round" opacity=".4"/></svg>
+      </button><span class="cap">Spark → Wave</span></div>
+    </div>
+    <div class="row">
+      <button class="copy-btn" type="button">
+        <span class="copy-ic">
+          <svg class="ic-copy" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="6" width="9" height="9" rx="2"/><path d="M12 6V4.8A1.8 1.8 0 0 0 10.2 3H4.8A1.8 1.8 0 0 0 3 4.8v5.4A1.8 1.8 0 0 0 4.8 12H6"/></svg>
+          <svg class="ic-check" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3.5 9.3l3.5 3.5 7.5-8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="copy-lbl">Copy sheet</span>
+      </button>
+      <span class="cap">Icon morph · spring rotation</span>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup('icon-craft', (root) => {
+    const copy = root.querySelector('.copy-btn'), lbl = root.querySelector('.copy-lbl')
+    copy.addEventListener('click', () => {
+      const on = copy.classList.toggle('is-done')
+      lbl.textContent = on ? 'Copied' : 'Copy sheet'
+      if (on) setTimeout(() => { copy.classList.remove('is-done'); lbl.textContent = 'Copy sheet' }, 1500)
+    })
+  })
+</script>
+
+<!-- 8. APPLICATION — export dialog, white rows, crisp active ring, no blue tint -->
+<template id="application" data-name="Application · export dialog with white gliding tabs and check morph" data-w="520">
+  <style>
+    :host { display: block; background: var(--taste-ground); padding: 44px 36px; font-family: var(--taste-sans); color: var(--taste-ink); }
+    .dialog { background: #fff; border-radius: 18px; padding: 28px; box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 16px 40px -16px rgba(0,0,0,.14); }
+    .head { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+    h3 { margin: 0; font: 500 17px/23px var(--taste-sans); letter-spacing: -.018em; }
+    .sub { margin: 6px 0 0; font: 400 13px/19px var(--taste-sans); color: var(--taste-ink-soft); }
+    .close { width: 30px; height: 30px; border: 0; border-radius: 8px; background: transparent; color: var(--taste-ink-soft); cursor: pointer; display: grid; place-items: center; transition: background-color 180ms ease, color 180ms ease; }
+    .close:hover { background: #f7f7f8; color: var(--taste-ink); }
+    .close:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 1px; }
+
+    .seg { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin: 28px 0 22px; padding: 3px; border-radius: 10px; background: #f7f7f8; }
+    .seg-bg { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / 3); border-radius: 7px; background: #fff; box-shadow: 0 0 0 1px rgba(48,116,254,.36), 0 2px 6px -2px rgba(48,116,254,.18); transition: transform 380ms var(--taste-spring); }
+    .seg button { position: relative; z-index: 1; height: 30px; border: 0; border-radius: 7px; background: transparent; color: var(--taste-ink-soft); font: 500 12.5px/1 var(--taste-sans); cursor: pointer; transition: color 180ms ease; }
+    .seg button:hover { color: var(--taste-ink); }
+    .seg button[aria-pressed="true"] { color: var(--taste-accent); }
+    .seg button:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 1px; }
+
+    .rows { display: grid; gap: 10px; }
+    .opt { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.07); cursor: pointer; border: 0; width: 100%; text-align: left; transition: box-shadow 220ms var(--taste-card); }
+    .opt:hover { box-shadow: 0 0 0 1px rgba(48,116,254,.32); }
+    .opt[data-on] { box-shadow: 0 0 0 1px var(--taste-accent); }
+    .opt:focus-visible { outline: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(48,116,254,.45); }
+    .opt-t { font: 500 13px/18px var(--taste-sans); color: var(--taste-ink); }
+    .opt-d { font: 400 11.5px/16px var(--taste-sans); color: var(--taste-ink-soft); margin-top: 3px; }
+    .check { width: 20px; height: 20px; flex: none; border-radius: 9999px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.16); display: grid; place-items: center; color: transparent; transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease, transform 280ms var(--taste-spring); }
+    .check svg { transition: stroke-dashoffset 280ms var(--taste-morph); stroke-dasharray: 16; stroke-dashoffset: 16; }
+    .opt[data-on] .check { background: var(--taste-accent); color: #fff; box-shadow: 0 0 0 1px rgba(48,116,254,.4); transform: scale(1.06); }
+    .opt[data-on] .check svg { stroke-dashoffset: 0; }
+
+    .foot { margin-top: 28px; display: flex; justify-content: flex-end; gap: 10px; }
+    .btn { position: relative; height: 32px; padding: 0 14px; border: 0; border-radius: 10px; font: 500 13px/1 var(--taste-sans); cursor: pointer; overflow: hidden; }
+    .btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); background-size: 240% 100%; background-position: 150% 0; transition: background-position 600ms var(--taste-ease); pointer-events: none; }
+    .btn:hover::after { background-position: -50% 0; }
+    .btn:focus-visible { outline: 0; box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(48,116,254,.45); }
+    .ghost { background: #fff; color: var(--taste-ink); box-shadow: 0 0 0 1px rgba(0,0,0,.09); }
+    .primary { background: var(--taste-accent); color: #fff; }
+    .primary:hover { background: #2468f5; }
+    @media (prefers-reduced-motion: reduce) { .seg-bg, .opt, .check, .check svg, .btn::after { transition: none; } }
+  </style>
+  <div class="dialog">
+    <div class="head">
+      <div><h3>Export control sheet</h3><p class="sub">Bundle tokens, elastic timings, and progressive blur layers.</p></div>
+      <button class="close" type="button" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4l8 8M12 4l-8 8" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="seg" role="group" aria-label="Format">
+      <span class="seg-bg" aria-hidden="true"></span>
+      <button type="button" aria-pressed="true">CSS Vars</button>
+      <button type="button" aria-pressed="false">Tailwind</button>
+      <button type="button" aria-pressed="false">JSON</button>
+    </div>
+    <div class="rows">
+      <button class="opt" type="button" data-on>
+        <div><div class="opt-t">Elastic pill &amp; island pack</div><div class="opt-d">Stretching droplet glide, merge duo &amp; island toast</div></div>
+        <span class="check"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2l2.2 2.2 4.8-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <button class="opt" type="button">
+        <div><div class="opt-t">Progressive blur dock</div><div class="opt-d">Three-plane masked blur with floating frosted rail</div></div>
+        <span class="check"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.2l2.2 2.2 4.8-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+    </div>
+    <div class="foot">
+      <button class="btn ghost" type="button">Cancel</button>
+      <button class="btn primary copy-action" type="button">Copy sheet</button>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup('application', (root) => {
+    const segs = [...root.querySelectorAll('.seg button')], bg = root.querySelector('.seg-bg')
+    segs.forEach((s, i) => s.addEventListener('click', () => {
+      bg.style.transform = `translateX(${i * 100}%)`
+      segs.forEach(x => x.setAttribute('aria-pressed', x === s ? 'true' : 'false'))
+    }))
+    root.querySelectorAll('.opt').forEach(o => o.addEventListener('click', () => o.toggleAttribute('data-on')))
+    const copy = root.querySelector('.copy-action')
+    copy.addEventListener('click', () => {
+      copy.textContent = 'Copied!'
+      setTimeout(() => { copy.textContent = 'Copy sheet' }, 1400)
+    })
+  })
+</script>
+</body>
+</html>

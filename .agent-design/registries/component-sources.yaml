@@ -1,0 +1,110 @@
+# Component & Pattern Sources — discovery and implementation resources, never creative authorities.
+# Procedure for using them: ../intelligence/design-engineering.md §3 (specify → reuse → search → inspect code → adapt → record).
+# Never auto-install. Take behaviour and structure; re-skin with project tokens.
+#
+# verified: "http-200 2026-12-27" = URL resolved in a live check; "search" = confirmed via web search; "unverified" = do not use.
+# role: implementation (copy/adapt code) | discovery (patterns/inspiration) | primitives (behaviour layer)
+
+sources:
+  # Primitives — behaviour layer. Pick ONE per surface; match what the project already uses.
+  - name: Base UI
+    url: https://base-ui.com
+    role: primitives
+    best_for: Unstyled accessible primitives (React). Preferred for new primitives when compatible.
+    verified: http-200 2026-12-27
+  - name: Radix Primitives
+    url: https://www.radix-ui.com
+    role: primitives
+    best_for: Accessible primitives behind shadcn/ui (Radix flavour).
+    verified: http-200 2026-12-27
+  - name: React Aria
+    url: https://react-aria.adobe.com
+    role: primitives
+    best_for: Keyboard-first, internationalised accessible primitives. Strongest keyboard model.
+    verified: http-200 2026-12-27
+
+  # Implementation sources (copy-and-own code)
+  - name: 21st.dev
+    url: https://21st.dev
+    role: implementation + discovery
+    access: 21st plugin MCP `find` (type component / site / screen) — no install needed
+    best_for: Community React/shadcn components; real product sections. Library skews to software products.
+    verified: http-200 2026-12-27; MCP find tested
+  - name: shadcn/ui
+    url: https://ui.shadcn.com
+    role: implementation
+    best_for: Copy-in components on Radix or Base UI; registry ecosystem.
+    verified: http-200 2026-12-27
+  - name: coss ui (formerly Origin UI)
+    url: https://coss.com/ui
+    role: implementation
+    best_for: Forms, inputs, controls and "particles" on Base UI. originui.com now redirects here; legacy Origin UI is a limited-maintenance snapshot.
+    verified: http-200 2026-12-27 (redirect confirmed); search
+  - name: ReUI
+    url: https://reui.io
+    role: implementation
+    best_for: shadcn-registry blocks and data views; Base UI and Radix variants; Tailwind v4.
+    verified: http-200 2026-12-27; search
+  - name: Intent UI
+    url: https://intentui.com
+    role: implementation
+    best_for: React Aria-based styled components (keyboard-heavy UIs).
+    verified: http-200 2026-12-27
+  - name: Animate UI
+    url: https://animate-ui.com
+    role: implementation
+    best_for: Motion-enhanced primitives (menubar, select, tabs, sidebar, gliding highlights). Check motion against DESIGN.md.
+    verified: http-200 2026-12-27
+  - name: Untitled UI
+    url: https://www.untitledui.com
+    role: implementation + discovery
+    best_for: Comprehensive SaaS/dashboard patterns; check licence tier before copying code.
+    verified: http-200 2026-12-27
+  - name: AI Elements (Vercel)
+    url: https://elements.ai-sdk.dev
+    role: implementation
+    best_for: AI chat/agent UI on shadcn (messages, prompt input, tool calls, reasoning). `npx ai-elements@latest add <c>` or shadcn registry.
+    verified: http-200 2026-12-27; search (official repo github.com/vercel/ai-elements)
+  - name: Assistant UI
+    url: https://www.assistant-ui.com
+    role: implementation
+    best_for: Chat and streaming assistant primitives.
+    verified: http-200 2026-12-27
+  - name: Prompt Kit
+    url: https://www.prompt-kit.com
+    role: implementation
+    best_for: Prompt inputs, message threads, tool-call cards.
+    verified: http-200 2026-12-27
+  - name: CopilotKit
+    url: https://www.copilotkit.ai
+    role: implementation
+    best_for: In-app copilot/agent integration patterns (heavier framework — justify).
+    verified: http-200 2026-12-27
+  - name: Magic UI
+    url: https://magicui.design
+    role: implementation
+    best_for: Expressive marketing motion blocks. High default-risk — use only when the direction calls for the effect.
+    verified: http-200 2026-12-27
+  - name: Aceternity UI
+    url: https://ui.aceternity.com
+    role: implementation
+    best_for: Dramatic hero/scroll effects. High default-risk and performance cost — audit with fixing-motion-performance.
+    verified: http-200 2026-12-27
+
+  # Discovery / reference
+  - name: Craftwork
+    url: https://craftwork.design/components
+    role: discovery + implementation
+    best_for: Curated high-craft UI blocks and assets; also a skills catalogue at /skills (catalogue items not inspected — see skills.yaml not_registered).
+    verified: http-200 2026-12-27
+  - name: uxsnaps
+    url: https://uxsnaps.com
+    role: discovery
+    best_for: Annotated UI/UX breakdowns of popular apps (per third-party listings).
+    verified: "domain resolves (HTTP 429 rate-limited 2026-12-27); content not inspected — treat as unverified until opened"
+
+unverified:
+  - name: Keyboard UI
+    note: No library by this name found in search (2026-12-27). For keyboard-first behaviour use React Aria or Intent UI. Supply the exact URL/package to register it.
+  - name: BUI
+    note: No library by this name found in search (2026-12-27); possibly Base UI or Blode UI. Supply the exact URL/package to register it.

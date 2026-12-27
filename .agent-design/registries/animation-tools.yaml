@@ -1,0 +1,45 @@
+# Motion & Visual Engineering Tool Selection — choose the lightest tool that expresses the interaction.
+# Procedure and spec format: ../principles/motion-engineering.md. Skills per tool: ../orchestrator/skill-routing.md § Stage 10.
+# Never two animation systems on one surface. Do not migrate libraries unless asked.
+
+decision_order:
+  1: CSS transitions / keyframes
+  2: CSS scroll-driven animations / View Transitions API
+  3: Motion (motion/react)
+  4: GSAP (+ ScrollTrigger, Flip, SplitText, MorphSVG)
+  5: SVG / Canvas 2D
+  6: Three.js / WebGL / GLSL (3D gate must pass — see intelligence/creative-and-brand-direction.md §3.2)
+
+tools:
+  - name: CSS transitions / keyframes
+    use_for: Hover, focus, press, colour/opacity/transform state changes, simple loops, skeleton shimmer.
+    avoid_for: Multi-step timelines, layout/shared-element morphs, gesture physics.
+    cost: Zero JS.
+  - name: CSS scroll-driven animations (animation-timeline view()/scroll())
+    use_for: Progress bars, simple reveal-on-scroll, light parallax without JS.
+    avoid_for: Pinned multi-stage storytelling; must have a no-support fallback (content visible by default).
+    cost: Near zero.
+  - name: View Transitions API
+    use_for: Same-document state changes and cross-page transitions (shared element feel) in supporting browsers; React/Next integrations where the framework supports them.
+    avoid_for: Critical UX that must look identical everywhere; long or blocking transitions.
+    cost: Low; progressive enhancement.
+  - name: Motion (motion/react, formerly framer-motion)
+    use_for: React mount/exit (AnimatePresence), layout and layoutId animations, gestures, springs, orchestrated component sequences.
+    avoid_for: Trivial hovers (use CSS); long scroll-scrubbed timelines (GSAP).
+    cost: Moderate JS; wrap app in <MotionConfig reducedMotion="user">. Already installed in web/ (framer-motion).
+  - name: GSAP + ScrollTrigger
+    use_for: Pinned scroll storytelling, scrubbed timelines, complex sequencing, Flip, SplitText, SVG morphs.
+    avoid_for: Dropdowns, toggles, simple reveals.
+    cost: Higher JS; load only on routes that use it; useGSAP for React cleanup. Skills — gsap-scrolltrigger, gsap-react, gsap-performance.
+  - name: SVG animation
+    use_for: Line drawing, icon morphs, diagrams that explain a process, data marks.
+    avoid_for: Large photographic effects.
+    cost: Low; animate transform/opacity/stroke-dashoffset.
+  - name: Canvas 2D
+    use_for: Generative textures, particle systems with meaning, data-heavy visuals.
+    avoid_for: Text content; anything that must be accessible without a fallback.
+    cost: Medium CPU; pause off-screen; provide static fallback.
+  - name: Three.js / WebGL / GLSL
+    use_for: Interactive 3D product viewers, configurators, a shader centrepiece that carries the concept.
+    avoid_for: Decorative backgrounds on content-first sites; LCP-critical regions.
+    cost: High GPU/battery and bundle; cap DPR ≤ 2, pause when hidden, static fallback for low-power and reduced motion. Skills — threejs-fundamentals, threejs-shaders, webgl-landing-steering.

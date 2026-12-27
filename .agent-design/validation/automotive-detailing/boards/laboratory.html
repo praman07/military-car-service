@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Direction board · The Laboratory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ground: oklch(0.965 0.004 250);
+    --surface: oklch(0.995 0 0);
+    --ink: oklch(0.22 0.01 250);
+    --ink-soft: oklch(0.48 0.012 250);
+    --line: oklch(0.86 0.006 250);
+    --signal: oklch(0.62 0.17 45);
+    --panel: oklch(0.16 0.01 250);
+    --sans: "Archivo", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--ground); color: var(--ink); font: 400 15px/1.5 var(--sans); padding: 56px; width: 1440px; }
+  header { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; border-bottom: 1px solid var(--line); padding-bottom: 28px; }
+  header h1 { font: 700 condensed 44px/1 var(--sans); font-stretch: 75%; letter-spacing: -0.01em; }
+  header p { font-size: 18px; color: var(--ink-soft); max-width: 60ch; align-self: end; }
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; margin-top: 40px; }
+  .card { background: var(--surface); border: 1px solid var(--line); padding: 28px; }
+  .label { font: 500 13px/1.3 var(--mono); color: var(--ink-soft); margin-bottom: 18px; }
+  .type { grid-column: span 5; }
+  .type .display { font-weight: 760; font-stretch: 72%; font-size: 76px; line-height: .92; letter-spacing: -0.015em; }
+  .type .body { margin-top: 20px; font-size: 17px; line-height: 1.55; max-width: 46ch; }
+  .type .nums { margin-top: 20px; font: 400 15px/1.6 var(--mono); font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+  .palette { grid-column: span 7; }
+  .bands { display: flex; height: 120px; }
+  .bands div { display: flex; align-items: end; padding: 8px; font: 500 11px/1.2 var(--mono); }
+  .roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 20px; margin-top: 16px; font: 400 12px/1.4 var(--mono); color: var(--ink-soft); }
+  .hero { grid-column: span 12; display: grid; grid-template-columns: 5fr 7fr; padding: 0; overflow: hidden; }
+  .hero .copy { padding: 48px; display: flex; flex-direction: column; gap: 22px; justify-content: center; }
+  .hero h2 { font-weight: 760; font-stretch: 72%; font-size: 64px; line-height: .95; letter-spacing: -0.015em; text-wrap: balance; }
+  .hero p { color: var(--ink-soft); font-size: 17px; max-width: 42ch; }
+  .readout { display: grid; grid-template-columns: repeat(3, auto); gap: 4px 28px; font: 400 13px/1.5 var(--mono); font-variant-numeric: tabular-nums; border-top: 1px solid var(--line); padding-top: 16px; width: fit-content; }
+  .readout b { font-weight: 500; color: var(--ink); display: block; font-size: 20px; }
+  .btn { align-self: start; background: var(--ink); color: var(--surface); font: 600 15px/1 var(--sans); padding: 16px 22px; border: 0; transition: background .16s ease-out; }
+  .btn:hover { background: var(--signal); }
+  .btn:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+  .panel { background: var(--panel); position: relative; min-height: 460px; }
+  .panel svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .image { grid-column: span 7; }
+  .frames { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .frames div { aspect-ratio: 4/5; background: var(--panel); position: relative; overflow: hidden; }
+  .frames div::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 38%, oklch(0.95 0 0 / .55) 50%, transparent 62%); }
+  .frames div:nth-child(2)::after { background: linear-gradient(160deg, transparent 45%, oklch(0.95 0 0 / .4) 52%, transparent 60%); }
+  .frames div:nth-child(3) { background: oklch(0.3 0.01 250); }
+  .frames div:nth-child(3)::after { background: repeating-linear-gradient(90deg, transparent 0 22px, oklch(0.62 0.17 45 / .5) 22px 23px); }
+  .frames + p, .ui p { margin-top: 14px; font-size: 13px; color: var(--ink-soft); }
+  .ui { grid-column: span 5; }
+  .step { border: 1px solid var(--line); padding: 18px; display: grid; gap: 10px; }
+  .step .row { display: flex; justify-content: space-between; font: 400 13px/1.4 var(--mono); font-variant-numeric: tabular-nums; }
+  .step .bar { height: 6px; background: var(--line); position: relative; }
+  .step .bar i { position: absolute; inset: 0 auto 0 0; width: 64%; background: var(--signal); }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Direction A<br>The Laboratory</h1>
+    <p>Strategic idea: quality you can measure. The studio proves its work with inspection data — paint depth, defect maps, before/after readings — where competitors only show glossy finals. Feels: clinical light, exact, quietly confident.</p>
+  </header>
+
+  <div class="grid">
+    <section class="card type">
+      <div class="label">Type: Archivo (variable width) and IBM Plex Mono, both open licence</div>
+      <div class="display">Measured<br>to the micron.</div>
+      <p class="body">Every car starts with an inspection. We read the paint depth across each panel, map the defects, and only then decide how much clear coat we can safely remove.</p>
+      <div class="nums">Paint depth 118 µm · Defects mapped 46 · Gloss 72 → 91 GU</div>
+    </section>
+
+    <section class="card palette">
+      <div class="label">Colour: cool laboratory neutrals, one signal colour for data and action</div>
+      <div class="bands">
+        <div style="flex:44;background:var(--ground)">ground</div>
+        <div style="flex:18;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)">surface</div>
+        <div style="flex:20;background:var(--panel);color:#ccc">panel</div>
+        <div style="flex:10;background:var(--ink);color:#ccc">ink</div>
+        <div style="flex:5;background:var(--ink-soft);color:#eee">soft</div>
+        <div style="flex:3;background:var(--signal)"></div>
+      </div>
+      <div class="roles">
+        <span>ground oklch(.965 .004 250)</span><span>ink oklch(.22 .01 250) · 14.6:1</span><span>signal oklch(.62 .17 45) — data + hover only</span>
+      </div>
+    </section>
+
+    <section class="card hero">
+      <div class="copy">
+        <div class="label">Hero: evidence left, the car as a measured object right</div>
+        <h2>Your paint, inspected before it's touched.</h2>
+        <p>Paint correction and ceramic protection planned from measurements, not guesswork. [confirm: location, prices]</p>
+        <div class="readout"><span><b>118 µm</b>avg. depth</span><span><b>46</b>defects mapped</span><span><b>+19 GU</b>gloss gain</span></div>
+        <button class="btn" type="button">Book an inspection</button>
+      </div>
+      <div class="panel" aria-label="Drawn placeholder: car panel with inspection grid">
+        <svg viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice">
+          <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2a2e33"/><stop offset=".55" stop-color="#d9dde2"/><stop offset=".6" stop-color="#3a3f45"/><stop offset="1" stop-color="#16181b"/></linearGradient></defs>
+          <path d="M60 330 C160 210 300 170 470 168 C600 166 700 200 760 250 L760 360 L60 360 Z" fill="url(#g)" opacity=".9"/>
+          <g stroke="oklch(0.62 0.17 45)" stroke-width="1" fill="none" opacity=".9">
+            <path d="M120 360 V250 M220 360 V205 M320 360 V182 M420 360 V170 M520 360 V170 M620 360 V188 M720 360 V228"/>
+            <circle cx="320" cy="250" r="6"/><circle cx="520" cy="230" r="6"/><circle cx="620" cy="276" r="6"/>
+          </g>
+          <g font-family="IBM Plex Mono" font-size="12" fill="#c9cdd2"><text x="330" y="246">121 µm</text><text x="530" y="226">109 µm</text><text x="560" y="300">96 µm, thin</text></g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="card image">
+      <div class="label">Image language: one linear light, dark panels, the reflection is the subject</div>
+      <div class="frames"><div></div><div></div><div></div></div>
+      <p>Drawn stand-ins. Brief: real client work under a linear light rig, 85 mm, low angle, neutral-cool grade. No stock, no AI imagery presented as client work.</p>
+    </section>
+
+    <section class="card ui">
+      <div class="label">UI element: inspection report row, the signature device</div>
+      <div class="step">
+        <div class="row"><span>Bonnet · correction stage 2</span><span>64 %</span></div>
+        <div class="bar"><i></i></div>
+        <div class="row"><span>Removed 4 µm</span><span>Remaining 114 µm</span></div>
+      </div>
+      <p>Signature motion: the readings count up once when the report enters view (600 ms, ease-out); static under reduced motion.</p>
+    </section>
+  </div>
+</body>
+</html>
