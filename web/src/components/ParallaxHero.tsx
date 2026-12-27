@@ -132,7 +132,7 @@ export function ParallaxHero() {
             <img
               src="/images/hero-sky.jpg"
               alt=""
-              className="h-full w-full object-cover object-center select-none"
+              className="hero-drift-sky h-full w-full object-cover object-center select-none"
               draggable={false}
             />
           </motion.div>
@@ -147,7 +147,7 @@ export function ParallaxHero() {
             <img
               src="/images/hero-clouds.png"
               alt=""
-              className="h-full w-full object-cover object-bottom select-none"
+              className="hero-drift-back h-full w-full object-cover object-bottom select-none"
               draggable={false}
             />
           </motion.div>
@@ -185,7 +185,7 @@ export function ParallaxHero() {
             <img
               src="/images/hero-gt3rs.png"
               alt="Red Porsche 911 GT3 RS floating between sunlit clouds"
-              className="h-auto w-full max-w-[980px] object-contain drop-shadow-[0_38px_48px_rgba(0,0,0,0.34)] select-none"
+              className="hero-float-car h-auto w-full max-w-[980px] object-contain drop-shadow-[0_38px_48px_rgba(0,0,0,0.34)] select-none"
               draggable={false}
             />
           </motion.div>
@@ -203,7 +203,7 @@ export function ParallaxHero() {
             <img
               src="/images/hero-clouds.png"
               alt=""
-              className="h-full w-full object-cover object-bottom select-none"
+              className="hero-drift-front h-full w-full object-cover object-bottom select-none"
               style={{
                 maskImage:
                   "linear-gradient(to top, black 0%, black 38%, transparent 82%)",

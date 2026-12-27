@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { LiquidMetalButton } from "@/components/ui/liquid-metal-button";
+import { PixelExtractionShimmer } from "@/components/ui/pixel-extraction-shimmer";
 
 export function Footer() {
   return (
@@ -44,9 +45,11 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Clean frosted glass details bar with generous spacing */}
-        <div className="grid gap-10 rounded-[28px] bg-white/92 p-9 text-[#0f172a] shadow-[0_28px_64px_-32px_rgba(6,31,66,0.38)] backdrop-blur-2xl sm:grid-cols-2 sm:p-12 lg:grid-cols-[minmax(0,1.55fr)_repeat(3,minmax(0,1fr))]">
-          <div className="min-w-0 space-y-3.5">
+        {/* Clean frosted glass details bar with live pixelated extraction shimmer */}
+        <div className="relative grid gap-10 overflow-hidden rounded-[28px] bg-white/92 p-9 text-[#0f172a] shadow-[0_28px_64px_-32px_rgba(6,31,66,0.38)] ring-1 ring-inset ring-white/80 backdrop-blur-2xl sm:grid-cols-2 sm:p-12 lg:grid-cols-[minmax(0,1.55fr)_repeat(3,minmax(0,1fr))]">
+          <PixelExtractionShimmer />
+
+          <div className="relative z-10 min-w-0 space-y-3.5">
             <div
               className="text-[17.5px] font-bold tracking-[-0.025em] text-[#0f172a]"
               style={{ fontFamily: "var(--font-display)" }}
@@ -69,7 +72,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="min-w-0 space-y-3 text-[14.5px]">
+          <div className="relative z-10 min-w-0 space-y-3 text-[14.5px]">
             <div className="font-semibold text-[#0f172a]">Explore</div>
             <div className="flex flex-col gap-2.5 text-[#334155]">
               <Link href="/" className="transition-colors hover:text-[#1d4ed8]">Home</Link>
@@ -79,7 +82,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="min-w-0 space-y-3 text-[14.5px]">
+          <div className="relative z-10 min-w-0 space-y-3 text-[14.5px]">
             <div className="font-semibold text-[#0f172a]">Visit</div>
             <div className="space-y-2 text-[#334155]">
               <p>Industriestraße 24</p>
@@ -88,7 +91,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="min-w-0 space-y-3 text-[14.5px]">
+          <div className="relative z-10 min-w-0 space-y-3 text-[14.5px]">
             <div className="font-semibold text-[#0f172a]">Direct</div>
             <div className="space-y-2 text-[#334155]">
               <p className="font-medium text-[#0f172a] tabular-nums">+49 631 555 0192</p>

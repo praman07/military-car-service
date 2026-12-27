@@ -345,6 +345,28 @@ p, li {
 .navy-plume-4 { animation: blue-fire-4 12.7s ease-in-out infinite; will-change: transform, opacity; }
 .navy-plume-5 { animation: blue-fire-5 8.4s ease-in-out infinite; will-change: transform, opacity; }
 
+/* Ambient living motion for Hero car & clouds (runs continuously even without hover) */
+@keyframes hero-car-float {
+  0%, 100% { transform: translate3d(-6px, 0px, 0) rotate(-0.35deg); }
+  50% { transform: translate3d(8px, -11px, 0) rotate(0.45deg); }
+}
+@keyframes hero-cloud-back {
+  0%, 100% { transform: translate3d(-24px, 4px, 0) scale(1.02); }
+  50% { transform: translate3d(26px, -8px, 0) scale(1.05); }
+}
+@keyframes hero-cloud-front {
+  0%, 100% { transform: translate3d(28px, 6px, 0) scale(1.03); }
+  50% { transform: translate3d(-32px, -9px, 0) scale(1.06); }
+}
+@keyframes hero-sky-breathe {
+  0%, 100% { transform: scale(1.01); }
+  50% { transform: scale(1.05); }
+}
+.hero-float-car { animation: hero-car-float 7.5s ease-in-out infinite; will-change: transform; }
+.hero-drift-back { animation: hero-cloud-back 18s ease-in-out infinite; will-change: transform; }
+.hero-drift-front { animation: hero-cloud-front 13.5s ease-in-out infinite; will-change: transform; }
+.hero-drift-sky { animation: hero-sky-breathe 24s ease-in-out infinite; will-change: transform; }
+
 /* Soft-UI Neumorphic giant footer brand wordmark */
 .neo-brand {
   color: #edf1f6;
@@ -384,7 +406,11 @@ p, li {
   .navy-plume-2,
   .navy-plume-3,
   .navy-plume-4,
-  .navy-plume-5 {
+  .navy-plume-5,
+  .hero-float-car,
+  .hero-drift-back,
+  .hero-drift-front,
+  .hero-drift-sky {
     animation: none;
   }
   .lm-ring {
